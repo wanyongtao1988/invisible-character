@@ -17,6 +17,9 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+ seconds:'seconds remaining',again:'Paste again',end:'End',
+ skip:'Skip to content',credit:'Made with ShipSite.ai',menu:'Menu',copy:'Copy character',copied:'Copied',copying:'Copying…',manual:'Select manually',fallback:'Automatic copy was blocked. Use Copy on the selected character.',select:'Select this character and use Copy.',change:'Change character',paste:'Paste to check',clear:'Clear',checking:'Checking…',expected:'Expected',actual:'Actual',extra:'Extra characters',count:'Characters',diff:'First difference at position',match:'Exact match',wrong:'Not a match',returnApp:'Paste it in your app.',retryCopy:'Copy the character again and replace the whole field.',preview:'Showing the first 32 code points.',hangul:'Hangul Filler',braille:'Braille Pattern Blank',zero:'Zero Width Space',faq:'Frequently asked questions',back:'Try another blank',
+
   // toolStart: "Start",
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;

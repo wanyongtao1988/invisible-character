@@ -202,6 +202,7 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (["/api/_site/contact","/api/_site/events"].includes(new URL(request.url).pathname)) return siteAPI(request,env.DB);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -247,3 +248,36 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+async function siteAPI(req,db){
+ const error=(status,error,headers)=>Response.json({error},{status,headers});
+ const contact=new URL(req.url).pathname.endsWith('/contact');
+ if(req.method!=='POST')return error(405,'method_not_allowed',{Allow:'POST'});
+ const stamp=new Date(),now=Math.floor(+stamp/1000),id=crypto.randomUUID().replaceAll('-','').slice(0,16);
+ try{
+ if(contact){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(req.headers.get('CF-Connecting-IP')||'local'));
+ const digest=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+ const [,limit]=await db.batch([db.prepare('DELETE FROM contact_rate_limits WHERE expires_at<=?').bind(now),db.prepare(`INSERT INTO contact_rate_limits(source_digest,request_count,expires_at) VALUES(?,1,?) ON CONFLICT(source_digest) DO UPDATE SET request_count=request_count+1 RETURNING request_count,expires_at`).bind(digest,now+600)]);
+ const row=limit.results[0];if(row.request_count>5)return error(429,'rate_limited',{'Retry-After':String(row.expires_at-now)});
+ if(req.headers.get('content-type')?.split(';')[0]!=='application/json')return error(415,'unsupported_media_type');
+ }
+ let size=0;const chunks=[];
+ if(req.body)for await(const chunk of req.body){size+=chunk.length;if(size>32768)return error(413,'payload_too_large');chunks.push(chunk)}
+ const body=await new Response(new Blob(chunks)).json().catch(()=>null);
+ if(!body||typeof body!=='object') return error(400,'invalid_request');
+ if(contact){
+ const email=typeof body.email==='string'?body.email.trim():'',message=typeof body.message==='string'?body.message.trim():'';
+ if(Object.keys(body).some(k=>!['email','message'].includes(k))||('email'in body&&typeof body.email!=='string')||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||[...email].length>254||!message||[...message].length>4000)return error(400,'invalid_request');
+ await db.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email:email||undefined,message}),stamp.toISOString()).run();
+ }else{
+ const {name,path}=body;
+ if(!/^[a-z][a-z0-9_]{1,39}$/.test(name||'')||['checkout_started','purchase'].includes(name)||!['/','/contact/','/terms/','/cookies/','/privacy/','/404/','/404'].includes(path))return error(400,'invalid_event');
+ const props={};for(const key of ['retry','probe','where','reason','moment','offer','product','variant','experiment','operation','capability','tool','duration','format']){
+ const v=body.props?.[key];if(['boolean','number'].includes(typeof v)||typeof v==='string'&&/^[\w.:-]{1,80}$/.test(v))props[key]=v;
+ }
+ if(req.headers.has('x-shipsite-probe'))props.probe=true;
+ await db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+id,name,path,JSON.stringify(props),stamp.toISOString(),'').run();
+ }
+ return Response.json({ok:true},{status:contact?201:200});
+ }catch{return error(503,'storage_unavailable')}
+}

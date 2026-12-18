@@ -1,0 +1,17 @@
+import type {NativeRouteProps} from './registry';
+import {SiteHeader,SiteFooter} from '../site/SiteChrome';
+import {HeroTool,Section,Points,Closing} from '../Layout';
+import {uiStringsFor} from '@/lib/ui-strings';
+import {BlankCheck} from './BlankCheck';
+export default function HomePage({config,route,content}:NativeRouteProps){
+ const u=uiStringsFor(config.language);
+ const back=<a className="ss-primary" href="#tool">{u.copy}</a>;
+ return <><SiteHeader config={config} route={route}/><main id="main">
+ <HeroTool id="tool" title={content.h1} intro={content.heroText}><BlankCheck u={u}/></HeroTool>
+ {content.sections.map((s,i)=>i===content.sections.length-1?
+ <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={back}/>:
+ <Section key={s.id} id={s.id} title={s.title} lead={s.body} band={i%2===1}>
+ {s.items&&<Points items={s.items}/>}{s.steps&&<Points items={s.steps} ordered/>}
+ </Section>)}
+ </main><SiteFooter config={config}/></>
+}

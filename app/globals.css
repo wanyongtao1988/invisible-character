@@ -43,3 +43,28 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+.mint{background:#abf4da;border-radius:26px;color:#092f2c}
+.loop{width:min(100%,580px);margin:auto;text-align:center;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.selection{position:relative;background:#68dfba;border-inline:4px solid #00574b;width:clamp(112px,17vw,210px);margin:18px auto 22px}
+.selection::before,.selection::after{content:'';position:absolute;width:24px;aspect-ratio:1;background:#00574b;border-radius:100%;left:-14px;top:-20px}
+.selection::after{inset:auto -14px -20px auto}
+.selection input{width:100%;height:clamp(78px,12vh,120px);background:transparent;border:none;font-size:48px;text-align:center;cursor:text}
+.selection input:hover{background:#50d3aa}
+.readout{font-size:clamp(18px,2vw,24px);margin-bottom:10px}
+.ss-primary{background:#00574b;color:white;border-radius:12px;font-weight:700}
+.ss-primary:hover{background:#004039}.ss-primary:active{background:#002e29;transform:translateY(2px)}
+button,summary,select{cursor:pointer}
+.alternatives,.pasteLabel{display:flex;justify-content:center;gap:16px;align-items:start;flex-wrap:wrap}
+.alternatives :is(button,summary),.pasteLabel button{line-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.alternatives :is(button,summary):hover,.pasteLabel button:hover{color:#00574b;text-decoration-thickness:3px}
+.alternatives :is(button,summary):active,.pasteLabel button:active{transform:translateY(2px);color:black}
+.pasteLabel{justify-content:space-between;align-items:center;font-weight:bold;min-height:44px}
+textarea,select,input{background:white;border:2px solid #386962;border-radius:10px;padding:12px;width:100%;min-height:48px}
+.selection input{border-radius:0}
+textarea:hover,select:hover,input:hover{border-color:#001e17}
+select{appearance:none;padding-right:40px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M1 2L8 9L15 2' stroke='%2300574b' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 12px center no-repeat}
+:focus-visible{outline:3px solid #092f2c;outline-offset:3px}
+:is(input,textarea,select,button):disabled{opacity:.58;cursor:not-allowed}
+.verdict{text-align:left;padding:16px;background:white;border-radius:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.verdict h2{font-size:24px;font-weight:bold}
+@media(prefers-reduced-motion:no-preference){.verdict{animation:arrive .2s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(6px)}}}
