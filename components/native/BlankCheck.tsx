@@ -27,7 +27,7 @@ export function BlankCheck({u}:{u:UiStrings}){
  result(r);setProgress(undefined);track('task_complete');
  }catch{if(!token.signal.aborted){fail(true);setProgress(undefined);track('task_error',{reason:'compare'})}}
  }
- return <div data-tool="blank-check" data-capability="blank-check"><ToolFrame label={u.copy} className="mint">
+ return <div data-tool="blank-check" data-capability="blank-check" data-operation="blank-check" data-shipsite-manual-tasks data-error={failed?"compare":notice===u.fallback?"clipboard":undefined} data-state={failed?"error":progress?"working":report?"success":notice===u.copying?"working":notice===u.copied?"success":notice===u.fallback?"error":"idle"}><ToolFrame label={u.copy} className="mint">
  <div className="loop">
  <div className="selection"><input ref={source} aria-label={u.manual} value={character(target)} onClick={e=>e.currentTarget.select()} readOnly/></div>
  <strong className="readout">{choices.find(([id])=>id===target)?.[1]} <code>U+{target}</code></strong>
