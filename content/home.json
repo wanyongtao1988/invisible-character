@@ -14,76 +14,76 @@
     {
       "id": "check-paste",
       "title": "Check your paste",
-      "body": "If you're unsure what you copied, paste it back for a check in your browser without uploading the text. [How we handle text](/privacy/)"
+      "body": "Choose Copy character, then paste into Paste to check. Your browser compares the text without uploading it. Clear removes the sample and its result. [How we handle text](/privacy/)"
     },
     {
       "id": "character-choice",
       "title": "Which blank fits?",
-      "body": "If a nickname guide asks for invisible text, look for a number beginning with U+. That number is a Unicode code point, and it tells you which blank the guide means.",
+      "body": "If a nickname guide specifies a number beginning with U+, look for that number under Change character. It identifies a single Unicode code point, even when two blanks look alike.",
       "items": [
         {
-          "title": "Hangul Filler · U+3164",
-          "body": "Start with this default if you need an invisible character that is not a space and want a visible gap between parts of a nickname."
+          "title": "Hangul Filler (U+3164)",
+          "body": "The default blank can leave a visible gap between parts of a nickname without using an ordinary space."
         },
         {
-          "title": "Braille Pattern Blank · U+2800",
-          "body": "Use this for an empty cell in a line of braille. It represents a pattern with no raised dots."
+          "title": "Braille Pattern Blank (U+2800)",
+          "body": "Choose this for an empty braille cell. It represents a pattern with no raised dots."
         },
         {
-          "title": "Zero Width Space · U+200B",
-          "body": "Choose this when you want to mark a possible line break inside a long string without adding a visible gap."
+          "title": "Zero Width Space (U+200B)",
+          "body": "Use this to mark a possible line break in a long string without adding a visible gap."
         }
       ]
     },
     {
       "id": "manual-copy",
       "title": "How to copy manually",
-      "body": "Your browser can [deny access to the clipboard](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText). Use the manual copy field if that happens.",
+      "body": "If your browser [blocks clipboard access](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText), the tool selects the blank for you. You can also choose Select manually.",
       "steps": [
         {
-          "title": "Select the blank",
-          "body": "Focus the field and press Ctrl+A or Command+A on a Mac. On a phone, press and hold inside the field and choose Select All."
+          "title": "Check the selection",
+          "body": "If you lose the selection, focus the blank field and press Ctrl+A or Command+A on a Mac. On a phone, press and hold in the field and choose Select All."
         },
         {
-          "title": "Copy the selection",
-          "body": "Use Copy from the selection menu or press Ctrl+C or Command+C. The field contains only the blank, so you won't pick up its label or the marks around it."
+          "title": "Copy the blank",
+          "body": "Choose Copy from the selection menu or press Ctrl+C or Command+C. Only the character goes on your clipboard, without the label or the selection marks."
         }
       ]
     },
     {
       "id": "paste-results",
       "title": "Read the first difference",
-      "body": "An exact match means the character count is one and the [code point](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt) matches your choice. Here's how to read two near misses with Hangul Filler selected.",
+      "body": "Match means you pasted exactly one [code point](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt) and it was the one you chose. With Hangul Filler selected, two similar-looking mistakes give different results.",
       "items": [
         {
           "title": "Right count, wrong blank",
-          "body": "Expected U+3164, actual U+0020 at position 1: you pasted an ordinary space. If you typed it with the space bar, use the copied blank instead."
+          "body": "Expected U+3164 and actual U+0020 at position 1 means you pasted an ordinary space. Copy the filler instead of pressing the space bar."
         },
         {
           "title": "Right blank, extra line",
-          "body": "If a line feed follows the filler, the actual count is two. At position 2 you'll see End expected and U+000A actual. That's one extra character."
+          "body": "A line feed after the filler brings the count to two. At position 2, the checker expects End but finds U+000A. That line feed counts as one extra character."
         },
         {
-          "title": "Try a fresh paste",
-          "body": "Copy just the character again, leaving out the end of the line. Each new paste replaces the previous sample, so you don't need to delete the old one first."
+          "title": "Check a longer selection",
+          "body": "The preview shows up to 32 code points, but the count covers the whole sample. Each new paste replaces the previous one, so you can try again without clearing the field."
         }
       ]
     },
     {
       "id": "limits",
       "title": "Before saving a nickname",
-      "body": "A match here checks what you pasted, not what another app will accept. A name field may remove blanks at the edges or require visible letters.",
+      "body": "A match confirms what you pasted here. Another app may still remove blanks at the edges of a name or require visible letters.",
       "items": [
         {
           "title": "Check the preview",
-          "body": "Look at the name in the destination app before confirming a change. If the gap disappears, follow the app's naming rules and choose a visible separator it allows."
+          "body": "Look at the name in the destination app before confirming a change. If the gap disappears, follow the app’s naming rules and choose a visible separator it allows."
         }
       ]
     },
     {
       "id": "return",
-      "title": "Ready to try it?",
-      "body": "[Copy a character](/#tool)"
+      "title": "Ready to try another blank?",
+      "body": "Choose a different character to compare it with the same text."
     }
   ],
   "schema": {

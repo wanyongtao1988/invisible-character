@@ -18,6 +18,7 @@
 /** Every string the site's code uses, in the primary language. */
 const primary = {
  message:'Message',email:'Reply email (optional)',submit:'Send message',pending:'Sending…',stored:'Message received and stored.',failed:'Could not confirm storage. Check your message and email and try again.',limit:'Too many messages. Try again in ten minutes.',contact:'Contact the owner',
+ exampleSpace:'Try an extra space',exampleCredit:'Unicode example by Invisible Character',
  seconds:'seconds remaining',again:'Paste again',end:'End',
  skip:'Skip to content',credit:'Made with ShipSite.ai',menu:'Menu',copy:'Copy character',copied:'Copied',copying:'Copying…',manual:'Select manually',fallback:'Automatic copy was blocked. Use Copy on the selected character.',select:'Select this character and use Copy.',change:'Change character',paste:'Paste to check',clear:'Clear',checking:'Checking…',expected:'Expected',actual:'Actual',extra:'Extra characters',count:'Characters',diff:'First difference at position',match:'Match',wrong:'No match',returnApp:'Paste it in your app.',retryCopy:'Copy the character again and replace the whole field.',preview:'Showing the first 32 code points.',hangul:'Hangul Filler',braille:'Braille Pattern Blank',zero:'Zero Width Space',faq:'Frequently asked questions',back:'Try another blank',
 

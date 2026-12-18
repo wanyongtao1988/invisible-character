@@ -47,5 +47,7 @@ export function BlankCheck({u}:{u:UiStrings}){
  <p>{u.extra}: {report.extras}</p>
  {!!report.difference&&<p><b>{u.diff} {report.difference}</b>: {report.difference===2?u.end:report.expected} / {report.points[report.difference-1]}</p>}
  <p>{report.difference?u.retryCopy:u.returnApp}</p></div>}
- </div></div></ToolFrame></div>
+ </div>
+ {!text&&<div className="alternatives"><button type="button" data-shipsite-example onClick={()=>check(character(target)+' ',target)}>{u.exampleSpace}</button><small data-shipsite-example-credit>{u.exampleCredit}</small></div>}
+ </div></ToolFrame></div>
 }
