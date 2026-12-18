@@ -11,7 +11,8 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  {content.sections.map((s,i)=>i===content.sections.length-1?
  <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={back}/>:
  <Section key={s.id} id={s.id} title={s.title} lead={s.body} band={i%2===1}>
- {s.items&&<Points items={s.items}/>}{s.steps&&<Points items={s.steps} ordered/>}
+ {s.items&&<Points items={s.items.map(({title,body})=>({title,text:body}))}/>}
+ {s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
  </Section>)}
  </main><SiteFooter config={config}/></>
 }

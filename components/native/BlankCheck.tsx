@@ -15,7 +15,7 @@ export function BlankCheck({u}:{u:UiStrings}){
  async function copy(){
  if(notice===u.copying)return;
  start();setNotice(u.copying);
- try{await navigator.clipboard.writeText(character(target));setNotice(u.copied);track('task_complete')}
+ try{await navigator.clipboard.writeText(character(target));setNotice(u.copied);track('task_complete');track('export',{format:'clipboard'})}
  catch{manual(u.fallback);track('task_error',{reason:'clipboard'})}
  }
  async function check(value:string,hex:string){

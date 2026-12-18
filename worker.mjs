@@ -272,7 +272,7 @@ async function siteAPI(req,db){
  }else{
  const {name,path}=body;
  if(!/^[a-z][a-z0-9_]{1,39}$/.test(name||'')||['checkout_started','purchase'].includes(name)||!['/','/contact/','/terms/','/cookies/','/privacy/','/404/','/404'].includes(path))return error(400,'invalid_event');
- const props={};for(const key of ['retry','probe','where','reason','moment','offer','product','variant','experiment','operation','capability','tool','duration','format']){
+ const props={};if(name==='page_view'&&body.props?.entrance===true)props.entrance=true;for(const key of ['retry','probe','where','reason','moment','offer','product','variant','experiment','operation','capability','tool','duration','format']){
  const v=body.props?.[key];if(['boolean','number'].includes(typeof v)||typeof v==='string'&&/^[\w.:-]{1,80}$/.test(v))props[key]=v;
  }
  if(req.headers.has('x-shipsite-probe'))props.probe=true;
