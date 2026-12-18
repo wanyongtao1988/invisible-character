@@ -1,0 +1,16 @@
+{
+  "name": "Invisible Character",
+  "short_name": "Invisible Character",
+  "description": "Copy one blank character and paste it back to check its Unicode code point and count. Spot an ordinary space or an extra line break.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

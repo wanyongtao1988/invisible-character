@@ -1,0 +1,34 @@
+{
+  "title": "Contact – Invisible Character",
+  "description": "Report a copy problem, suggest a blank character or send a privacy request.",
+  "h1": "Contact Invisible Character",
+  "heroText": "Use this form to write to the owner. There's no fixed reply time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "errors",
+      "title": "Unexpected result",
+      "body": "Include your device, browser and chosen character. Describe what you pasted using the expected and actual Unicode numbers rather than sending private text."
+    },
+    {
+      "id": "ideas",
+      "title": "Suggest a character",
+      "body": "Send its Unicode number if known and describe where you need it."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy requests",
+      "body": "Mention the date and subject of any earlier message and what you'd like changed or deleted."
+    },
+    {
+      "id": "limits",
+      "title": "Other apps",
+      "body": "Only the app that rejected your nickname can review its decision or restore your account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Invisible Character"
+  }
+}

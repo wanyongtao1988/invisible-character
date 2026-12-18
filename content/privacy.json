@@ -1,0 +1,42 @@
+{
+  "title": "Privacy – Invisible Character",
+  "description": "What happens to pasted text, anonymous usage counts and messages to the owner.",
+  "h1": "Privacy at Invisible Character",
+  "heroText": "The [paste check](/) reads text only when you paste it. It doesn't look through your clipboard history.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "text",
+      "title": "Pasted text",
+      "body": "Your browser compares the text on your device and the site keeps no copy after the check. Your device manages its own clipboard separately."
+    },
+    {
+      "id": "counts",
+      "title": "Usage counts",
+      "body": "Anonymous totals count starts, copies and paste checks without recording the text. Any follow-up about repeat visits is voluntary and separate from normal use."
+    },
+    {
+      "id": "requests",
+      "title": "Messages and rights",
+      "body": "The site stores form messages for the owner to respond to your request. To ask for access, correction or deletion of your information, [contact the owner](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Invisible Character",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

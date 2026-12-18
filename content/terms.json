@@ -1,0 +1,24 @@
+{
+  "title": "Terms of Use – Invisible Character",
+  "description": "Rules for using the copy tool and limits on responsibility for results.",
+  "h1": "Terms of use",
+  "heroText": "Invisible Character is an independent site run by its owner and is not affiliated with any brand it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "Use blanks lawfully and follow the destination app's rules. The owner may end access for abuse, including impersonation or attempts to evade moderation."
+    },
+    {
+      "id": "responsibility",
+      "title": "Responsibility for results",
+      "body": "The tool comes without a warranty of accuracy or compatibility. To the extent permitted by law, the owner isn't liable for losses from using copied characters, including lost access to a renamed account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of use"
+  }
+}
