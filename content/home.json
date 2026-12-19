@@ -17,6 +17,16 @@
       "body": "Choose Copy character, then paste into Paste to check. Your browser compares the text without uploading it. Clear removes the sample and its result. [How we handle text](/privacy/)"
     },
     {
+      "id": "gap-without-space",
+      "title": "How can I leave a gap without a regular space?",
+      "body": "For an invisible character that is not a space, leave Hangul Filler (U+3164) selected. Choose Copy character, then paste this blank character in place of a regular space between two letters."
+    },
+    {
+      "id": "middle-character",
+      "title": "Check the middle character in A B",
+      "body": "Type A B in a note. Copy all three characters and paste them into Paste to check. The middle code point is U+0020. Now copy Hangul Filler from the tool, replace just the space in your note, and paste the whole sample back into the checker. The preview should read U+0041 U+3164 U+0042. Both samples count as three characters. Neither matches a single blank because the letters count too."
+    },
+    {
       "id": "character-choice",
       "title": "Which blank fits?",
       "body": "If a nickname guide specifies a number beginning with U+, look for that number under Change character. It identifies a single Unicode code point, even when two blanks look alike.",
