@@ -604,5 +604,8 @@
     }
   ],
   "footerNote": "Invisible Character is an independent site run by its owner.",
-  "attribution": false
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-4FPD5593TT"
+  }
 }
