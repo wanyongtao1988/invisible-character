@@ -3,7 +3,7 @@ import {useRef,useState} from 'react';
 import type {UiStrings} from '@/lib/ui-strings';
 import {track} from '@/lib/shipsite-events';
 import {ToolFrame,PrimaryAction} from '../Layout';
-import {character,inspectBlank,type Inspection} from './compare';
+import {character,inspectBlank,notation,type Inspection} from './compare';
 
 export function BlankCheck({u}:{u:UiStrings}){
  const [target,setTarget]=useState('3164'),[text,setText]=useState(''),[notice,setNotice]=useState('');
@@ -38,6 +38,7 @@ export function BlankCheck({u}:{u:UiStrings}){
  <div className="pasteLabel"><label htmlFor="paste">{u.paste}</label>{text&&<button onClick={()=>{check('',target);field.current?.focus()}}>{u.clear}</button>}</div>
  <textarea id="paste" ref={field} rows={2} data-tool-input="paste" spellCheck={false} value={text} onChange={e=>check(e.target.value,target)} onPaste={e=>{const raw=e.clipboardData.getData('text/plain');if(raw){e.preventDefault();check(raw,target)}}}/>
  <div data-tool-output role="status">
+ {!text&&<>{u.expected}: 1 ({notation(character(target).codePointAt(0)!)})</>}
  {progress&&<>{u.checking} <progress max={text.length} value={progress[0]}/>{progress[1]&&` ${progress[1]} ${u.seconds}`}</>}
  {failed&&u.again}
  {report&&<div className="verdict" data-state="result">
