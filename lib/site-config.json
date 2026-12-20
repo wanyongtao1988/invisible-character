@@ -44,6 +44,7 @@
       "publicExposure": true,
       "lastModified": "2026-12-20"
     },
+    {"path":"/blank-space-text/","contentKey":"blank-space-text","title":"Blank Space Text – Copy by Length and Check Your Paste","description":"Copy 1 to 10,000 blank characters. Paste the text back to compare Unicode code point counts and find the first missing, changed or extra character.","index":true,"canonical":"/blank-space-text/","navLabel":"Blank Space Text","role":"tool","indexPolicy":"index"},
     {
       "path": "/privacy/",
       "contentKey": "privacy",
@@ -573,11 +574,15 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "Tool",
+      "title": "Tools",
       "links": [
         {
           "label": "Invisible Character",
           "href": "/"
+        },
+        {
+          "label": "Blank Space Text",
+          "href": "/blank-space-text/"
         },
         {
           "label": "Contact",
