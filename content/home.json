@@ -17,6 +17,11 @@
       "body": "Choose Copy character, then paste into Paste to check. Your browser compares the text without uploading it. Clear removes the sample and its result. [How we handle text](/privacy/)"
     },
     {
+      "id": "blank-message",
+      "title": "How do I check a blank message before sending it?",
+      "body": "Leave Hangul Filler selected, choose Copy character and paste the blank character into an empty draft. Select all the invisible text in the draft, copy it and paste it back into Paste to check. One U+3164 means the original character came back. One U+0020 is a regular space instead. If there’s nothing to select, the draft may be empty. Don’t paste from the clipboard again without copying from the draft first: you could be checking the original instead."
+    },
+    {
       "id": "gap-without-space",
       "title": "How can I leave a gap without a regular space?",
       "body": "For an invisible character that is not a space, leave Hangul Filler (U+3164) selected. Choose Copy character, then paste this blank character in place of a regular space between two letters."
@@ -44,6 +49,11 @@
           "body": "Use this to mark a possible line break in a long string without adding a visible gap."
         }
       ]
+    },
+    {
+      "id": "wrap-test",
+      "title": "How can I let a long word wrap without a visible gap?",
+      "body": "In a note with word wrap on, type BlueberryPancakes on two separate lines. Under Change character, choose Zero Width Space (U+200B), then Copy character. Paste the invisible character before the P on the second line only. Narrow the window until the word no longer fits. The second line can break before Pancakes without a visible gap. Some apps break either word anywhere. Copy just the second word back into Paste to check. Look for U+200B between U+0079 (y) and U+0050 (P). The letters count too, so don’t expect a single-character match."
     },
     {
       "id": "manual-copy",

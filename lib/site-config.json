@@ -42,7 +42,7 @@
       "copyContractRef": "copy:9aad335351bb59d0224aaf8d7619c75c826165fd55625ca6e75d44c60b65e6ee",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-19"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/privacy/",
@@ -606,6 +606,11 @@
   "footerNote": "Invisible Character is an independent site run by its owner.",
   "attribution": false,
   "analyticsTags": {
-    "ga4": "G-4FPD5593TT"
+    "ga4": "G-4FPD5593TT",
+    "gtm": "GTM-WVTKFL3L",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "invisiblecharacterkit.com"
+    }
   }
 }
