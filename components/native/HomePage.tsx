@@ -12,8 +12,16 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  <p className="alternatives">{multiple?<a href="/">Copy a single invisible character</a>:<a href="/blank-space-text/">Copy blank space text by length</a>}</p>
  {content.sections.map((s,i)=>i===content.sections.length-1?
  <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={back}/>:
- !multiple && ['blank-message','gap-without-space','wrap-test'].includes(s.id)?
- <Section key={s.id} id={s.id} band={i%2===1}>
+ !multiple && s.id==='blank-message'?
+ <Section key={s.id} id={s.id} band>
+ {content.sections.slice(i,i+3).map(example=>(
+ <div key={example.id} id={example.id===s.id?undefined:example.id}>
+ <Faq items={[{question:example.title,answer:example.body}]}/>
+ </div>))}
+ </Section>:
+ !multiple && ['gap-without-space','middle-character'].includes(s.id)?null:
+ !multiple && s.id==='wrap-test'?
+ <Section key={s.id} id={s.id} band>
  <Faq items={[{question:s.title,answer:s.body}]}/>
  </Section>:
  <Section key={s.id} id={s.id} title={s.title} lead={s.body} band={i%2===1}>
