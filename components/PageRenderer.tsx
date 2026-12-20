@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/contact";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
@@ -319,6 +320,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const organizationSchema = isHome ? {
     "@context": "https://schema.org",
     "@type": "Organization",
+    email: contactEmail,
     "@id": `${homeUrl}#organization`,
     name: config.brandName,
     url: homeUrl,

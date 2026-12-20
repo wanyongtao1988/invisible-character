@@ -607,6 +607,7 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-4FPD5593TT",
+    "clarity": "zvj8zj0r2u",
     "gtm": "GTM-WVTKFL3L",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import type {NativeRouteProps} from './registry';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
+import {SiteHeader,SiteFooter,ContactEmail} from '../site/SiteChrome';
 import {Section} from '../Layout';
 import {uiStringsFor} from '@/lib/ui-strings';
 export default function ContactPage({config,content}:NativeRouteProps){
@@ -18,6 +18,7 @@ if(r.ok&&(await r.json()).ok){set(u.stored);f.reset()}else set(r.status===429?u.
 <label>{u.email}<input type="email" name="email" maxLength={254}/></label>
 <button type="submit" className="ss-primary" disabled={status===u.pending}>{status===u.pending?u.pending:u.submit}</button>
 <p data-shipsite-status role="status" aria-live="polite">{status}</p></form>
+<p><ContactEmail/></p>
 </Section>
 {content.sections.map((s,i)=><Section key={s.id} title={s.title} id={s.id} lead={s.body} band={i%2===1}>{i===content.sections.length-1&&<a href="/">{config.nav[0].label}</a>}</Section>)}
 </main><SiteFooter config={config}/></>}
