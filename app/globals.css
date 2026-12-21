@@ -77,3 +77,8 @@ a.skip{position:fixed;left:max(20px,calc(50% - 560px));top:12px;padding:12px 18p
 .alternatives:has([data-shipsite-example]){align-items:center;row-gap:0}
 [data-shipsite-example-credit]{font-size:15px}
 .ss-faq,.ss-faq-item{border-block:none}
+
+.ss-lead.lead { text-wrap: balance; }
+
+.paste-comparison :is(th,td) { text-align:start; padding:var(--space-xs); border-bottom:1px solid var(--line); }
+.paste-comparison thead { background:var(--accent-soft); color:var(--accent-ink); }
