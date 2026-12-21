@@ -4,5 +4,31 @@
   "h1": "Blank Space Text",
   "heroText": "Choose a length, copy the blanks, then paste them back to check every character.",
   "ctas": [],
-  "sections": []
+  "sections": [
+    {
+      "id": "equal-counts",
+      "title": "Why can ten blanks fail to match?",
+      "body": "The length of your blank space text tells you how many Unicode code points it contains. Each code point identifies a character. A Hangul Filler (U+3164) and an ordinary space (U+0020) each count as one, but the checker also compares the code points in order."
+    },
+    {
+      "id": "draft-check",
+      "title": "Blank text copy and paste: two draft checks",
+      "body": "Leave Length at 10 and the character set to Hangul Filler. Try both versions in the same draft.",
+      "steps": [
+        {
+          "title": "Keep all ten fillers",
+          "body": "Choose Copy blank text (10) and paste into an empty draft. Select all in the draft, copy again, then paste into the checker here. With all ten U+3164 characters intact, the result is Match: Expected 10, Actual 10."
+        },
+        {
+          "title": "Replace just the tenth filler",
+          "body": "Go to the end of the draft. Press Backspace once to keep the first nine fillers, then press the spacebar once. Select all in the draft and copy again. Clear the checker and paste back. The result is No match. Both counts are still 10, but the first difference is at position 10: expected U+3164, got U+0020."
+        }
+      ]
+    },
+    {
+      "id": "clipboard-faq",
+      "title": "Can I verify a blank text paste if I can’t copy from the draft?",
+      "body": "No. If you can’t copy from the draft, your clipboard may still hold the original blank text. Pasting that here can give you a match even if the app changed or removed the blanks. Only a fresh copy from the draft tells you what came back."
+    }
+  ]
 }

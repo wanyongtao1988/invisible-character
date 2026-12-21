@@ -9,8 +9,12 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  const back=<a className="ss-primary" href="#tool">{u.copy}</a>;
  return <><SiteHeader config={config} route={route}/><main id="main">
  <HeroTool id="tool" title={content.h1} intro={content.heroText}><BlankCheck u={u} multiple={multiple}/></HeroTool>
- <p className="alternatives">{multiple?<a href="/">Copy a single invisible character</a>:<a href="/blank-space-text/">Copy blank space text by length</a>}</p>
- {content.sections.map((s,i)=>i===content.sections.length-1?
+ {!multiple&&<p className="alternatives"><a href="/blank-space-text/">Copy blank space text by length</a></p>}
+ {content.sections.map((s,i)=>multiple && s.id==='clipboard-faq'?
+ <Section key={s.id} id={s.id} title="FAQ">
+ <Faq items={[{question:s.title,answer:s.body}]}/>
+ </Section>:
+ !multiple && i===content.sections.length-1?
  <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={back}/>:
  !multiple && s.id==='blank-message'?
  <Section key={s.id} id={s.id} band>
@@ -28,5 +32,6 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  {s.items&&<Points items={s.items.map(({title,body})=>({title,text:body}))}/>}
  {s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
  </Section>)}
+ {multiple&&<p className="alternatives"><a href="#length">Back to length</a><a href="/">Copy a single invisible character</a></p>}
  </main><SiteFooter config={config}/></>
 }
