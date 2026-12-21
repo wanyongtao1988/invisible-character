@@ -4,8 +4,8 @@ import {SiteHeader,SiteFooter} from '../site/SiteChrome';
 import {inline,HeroTool,Section,Faq,Points,Closing} from '../Layout';
 import {uiStringsFor} from '@/lib/ui-strings';
 import {BlankCheck} from './BlankCheck';
-function Comparison({head, rows}:{head:string[],rows:string[][]}) {
- return <div className="ss-scroll"><table className="paste-comparison">
+function Comparison({head, rows, variant}:{head:string[],rows:string[][],variant?:'steps'|'draft'}) {
+ return <div className="ss-scroll"><table className="paste-comparison" data-variant={variant}>
  <thead><tr>{head.map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
  <tbody>{rows.map(([label,...cells])=><tr key={label}><th scope="row">{label}</th>{cells.map((cell,i)=><td key={i}>{cell}</td>)}</tr>)}</tbody>
  </table></div>
@@ -26,9 +26,12 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  <Closing key={s.id} id={s.id} title={s.title} line={s.body.split('[Paste to check]')[0].trim()}
  action={<a className="ss-primary" href="#paste-to-check">{u.paste}</a>}/>:
  multiple && s.id==='clipboard-faq'?
- <Section key={s.id} id={s.id} title="FAQ">
+ <Fragment key={s.id}>
+ {multiple&&<p className="alternatives"><a href="/">Copy a single invisible character</a>{content.ctas.map(({label,href})=><a className="ss-secondary" key={href} href={href}>{label}</a>)}</p>}
+ <Section id={s.id} title="FAQ">
  <Faq items={[{question:s.title,answer:s.body}]}/>
- </Section>:
+ </Section>
+ </Fragment>:
  home && i===content.sections.length-1?
  <Fragment key={s.id}>
  <Section id="hangul-filler-copy-and-paste">
@@ -68,10 +71,10 @@ Use &#x3164; only in HTML source. If you paste that code as plain text, the chec
  {home && s.id==='paste-results'&&<Comparison head={['Expected','Actual','Result']} rows={[['U+3164','U+3164','Match'],['U+3164','U+0020','No match']]}/>}
  {multiple && s.id==='equal-counts'&&<Comparison head={['First nine','Tenth','Result']} rows={[['9 × U+3164','U+3164','Match'],['9 × U+3164','U+0020','No match']]}/>}
  {s.items&&<Points items={s.items.map(({title,body})=>({title,text:body}))}/>}
- {s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
- {multiple && s.id==='draft-check'&&<Comparison head={['Draft','Count','First difference']} rows={[['Ten fillers','10','None'],['Nine fillers + space','10','Position 10']]}/>}
+ {home && s.id==="manual-copy" && s.steps?
+ <Comparison variant="steps" head={["Step","Desktop or phone"]} rows={s.steps.map(({title,body})=>[title,body])}/>:s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
+ {multiple && s.id==='draft-check'&&<Comparison variant="draft" head={['Draft','Count','First difference']} rows={[['Ten fillers','10','None'],['Nine fillers + space','10','Position 10']]}/>}
  </Section>)}
- {multiple&&<p className="alternatives"><a href="/">Copy a single invisible character</a>{content.ctas.map(({label,href})=><a className="ss-secondary" key={href} href={href}>{label}</a>)}</p>}
  {multiple&&<Closing title="How many blank characters do you need?" action={back}/>}
  </main><SiteFooter config={config}/></>
 }

@@ -81,4 +81,6 @@ a.skip{position:fixed;left:max(20px,calc(50% - 560px));top:12px;padding:12px 18p
 .ss-lead.lead { text-wrap: balance; }
 
 .paste-comparison :is(th,td) { text-align:start; padding:var(--space-xs); border-bottom:1px solid var(--line); }
+.paste-comparison[data-variant="draft"] thead th { white-space: nowrap; padding-inline: var(--space-2xs); }
+.paste-comparison[data-variant="steps"] :is(th,td) { padding-block: var(--space-2xs); font-size: var(--step--1); line-height: 1.5; }
 .paste-comparison thead { background:var(--accent-soft); color:var(--accent-ink); }
