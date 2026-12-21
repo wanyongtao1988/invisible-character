@@ -1,3 +1,4 @@
+import {Fragment} from 'react';
 import type {NativeRouteProps} from './registry';
 import {SiteHeader,SiteFooter} from '../site/SiteChrome';
 import {HeroTool,Section,Faq,Points,Closing} from '../Layout';
@@ -20,7 +21,17 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  <Faq items={[{question:s.title,answer:s.body}]}/>
  </Section>:
  home && i===content.sections.length-1?
- <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={back}/>:
+ <Fragment key={s.id}>
+ <Section id="hangul-filler-copy-and-paste">
+ <Faq items={[{
+   question:'Should I paste the character or the HTML code?',
+   answer:`For plain text, paste the actual character. For a quick Hangul Filler copy and paste test, leave the default selected, choose “${u.copy}” and paste into “${u.paste}”. You’ll see “${u.match}” and “${u.actual}: 1 (U+3164)”.
+
+Use &#x3164; only in HTML source. If you paste that code as plain text, the checker counts eight characters and shows “${u.wrong}”. The first character is an ampersand (&), so the result reads “${u.diff} 1: U+3164 / U+0026”.`
+ }]}/>
+ </Section>
+ <Closing id={s.id} title={s.title} line={s.body} action={back}/>
+ </Fragment>:
  home && s.id==='blank-message'?
  <Section key={s.id} id={s.id} band>
  {content.sections.slice(i,i+3).map(example=>(
