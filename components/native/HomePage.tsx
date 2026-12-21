@@ -8,7 +8,7 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  const multiple=route.path==='/blank-space-text/';
  const nickname=route.path==='/invisible-name/';
  const home=route.path==='/';
- const back=<a className="ss-primary" href="#tool">{u.copy}</a>;
+ const back=<a className="ss-primary" href="#tool">{multiple ? "Choose a length" : u.copy}</a>;
  return <><SiteHeader config={config} route={route}/><main id="main">
  <HeroTool id="tool" title={content.h1} intro={content.heroText}><BlankCheck u={u} multiple={multiple} pasteId={nickname?'paste-to-check':undefined}/></HeroTool>
  {home&&<p className="alternatives"><a href="/blank-space-text/">Copy blank space text by length</a></p>}
@@ -37,6 +37,7 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  {s.items&&<Points items={s.items.map(({title,body})=>({title,text:body}))}/>}
  {s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
  </Section>)}
- {multiple&&<p className="alternatives"><a href="#length">Back to length</a><a href="/">Copy a single invisible character</a>{content.ctas.map(({label,href})=><a className="ss-secondary" key={href} href={href}>{label}</a>)}</p>}
+ {multiple&&<p className="alternatives"><a href="/">Copy a single invisible character</a>{content.ctas.map(({label,href})=><a className="ss-secondary" key={href} href={href}>{label}</a>)}</p>}
+ {multiple&&<Closing title="How many blank characters do you need?" action={back}/>}
  </main><SiteFooter config={config}/></>
 }
