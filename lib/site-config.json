@@ -163,6 +163,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/invisible-name/",
+      "contentKey": "invisible-name",
+      "role": "landing_variant",
+      "title": "Invisible Name – Copy and Check Before Saving",
+      "description": "Try a blank display name with Hangul Filler. Copy your nickname draft back to check whether it contains the filler, a regular space or extra characters.",
+      "index": true,
+      "navLabel": "Invisible name",
+      "lastModified": "2026-12-21",
+      "canonical": "/invisible-name/"
     }
   ],
   "nav": [
@@ -593,6 +604,10 @@
         {
           "label": "Blank Space Text",
           "href": "/blank-space-text/"
+        },
+        {
+          "label": "Invisible name",
+          "href": "/invisible-name/"
         },
         {
           "label": "Contact",

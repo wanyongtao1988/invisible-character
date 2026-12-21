@@ -6,25 +6,30 @@ import {BlankCheck} from './BlankCheck';
 export default function HomePage({config,route,content}:NativeRouteProps){
  const u=uiStringsFor(config.language);
  const multiple=route.path==='/blank-space-text/';
+ const nickname=route.path==='/invisible-name/';
+ const home=route.path==='/';
  const back=<a className="ss-primary" href="#tool">{u.copy}</a>;
  return <><SiteHeader config={config} route={route}/><main id="main">
- <HeroTool id="tool" title={content.h1} intro={content.heroText}><BlankCheck u={u} multiple={multiple}/></HeroTool>
- {!multiple&&<p className="alternatives"><a href="/blank-space-text/">Copy blank space text by length</a></p>}
- {content.sections.map((s,i)=>multiple && s.id==='clipboard-faq'?
+ <HeroTool id="tool" title={content.h1} intro={content.heroText}><BlankCheck u={u} multiple={multiple} pasteId={nickname?'paste-to-check':undefined}/></HeroTool>
+ {home&&<p className="alternatives"><a href="/blank-space-text/">Copy blank space text by length</a></p>}
+ {content.sections.map((s,i)=>nickname && s.id==='check-another-draft'?
+ <Closing key={s.id} id={s.id} title={s.title} line={s.body.split('[Paste to check]')[0].trim()}
+ action={<a className="ss-primary" href="#paste-to-check">{u.paste}</a>}/>:
+ multiple && s.id==='clipboard-faq'?
  <Section key={s.id} id={s.id} title="FAQ">
  <Faq items={[{question:s.title,answer:s.body}]}/>
  </Section>:
- !multiple && i===content.sections.length-1?
+ home && i===content.sections.length-1?
  <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={back}/>:
- !multiple && s.id==='blank-message'?
+ home && s.id==='blank-message'?
  <Section key={s.id} id={s.id} band>
  {content.sections.slice(i,i+3).map(example=>(
  <div key={example.id} id={example.id===s.id?undefined:example.id}>
  <Faq items={[{question:example.title,answer:example.body}]}/>
  </div>))}
  </Section>:
- !multiple && ['gap-without-space','middle-character'].includes(s.id)?null:
- !multiple && s.id==='wrap-test'?
+ home && ['gap-without-space','middle-character'].includes(s.id)?null:
+ home && s.id==='wrap-test'?
  <Section key={s.id} id={s.id} band>
  <Faq items={[{question:s.title,answer:s.body}]}/>
  </Section>:
@@ -32,6 +37,6 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  {s.items&&<Points items={s.items.map(({title,body})=>({title,text:body}))}/>}
  {s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
  </Section>)}
- {multiple&&<p className="alternatives"><a href="#length">Back to length</a><a href="/">Copy a single invisible character</a></p>}
+ {multiple&&<p className="alternatives"><a href="#length">Back to length</a><a href="/">Copy a single invisible character</a>{content.ctas.map(({label,href})=><a className="ss-secondary" key={href} href={href}>{label}</a>)}</p>}
  </main><SiteFooter config={config}/></>
 }

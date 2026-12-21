@@ -5,7 +5,7 @@ import {track} from '@/lib/shipsite-events';
 import {ToolFrame,PrimaryAction} from '../Layout';
 import {character,inspectBlank,notation,type Inspection} from './compare';
 
-export function BlankCheck({u,multiple=false}:{u:UiStrings;multiple?:boolean}){
+export function BlankCheck({u,multiple=false,pasteId='paste'}:{u:UiStrings;multiple?:boolean;pasteId?:string}){
  const [size,setSize]=useState(multiple?'10':'1');
  function validLength(raw:string){
    const n=Number(raw);
@@ -51,8 +51,8 @@ export function BlankCheck({u,multiple=false}:{u:UiStrings;multiple?:boolean}){
  <div className="alternatives"><button type="button" disabled={!length} onClick={()=>manual(multiple?"Use Copy on the selected text.":u.select)}>{u.manual}</button>
  <details><summary>{u.change}</summary><select data-tool-input="target" aria-label={u.change} value={target} disabled={notice===u.copying} onChange={e=>{setNotice('');setTarget(e.target.value);check(text,e.target.value)}}>{choices.map(([hex,name])=><option key={hex} value={hex}>{name} · U+{hex}</option>)}</select></details></div>
  <div role="status">{notice!==u.copying&&notice!==u.copied&&notice}</div>
- <div className="pasteLabel"><label htmlFor="paste">{u.paste}</label>{text&&<button onClick={()=>{check('',target);field.current?.focus()}}>{u.clear}</button>}</div>
- <textarea id="paste" ref={field} rows={2} data-tool-input="paste" spellCheck={false} value={text} onChange={e=>check(e.target.value,target)} onPaste={e=>{const raw=e.clipboardData.getData('text/plain');if(raw){e.preventDefault();check(raw,target)}}}/>
+ <div className="pasteLabel"><label htmlFor={pasteId}>{u.paste}</label>{text&&<button onClick={()=>{check('',target);field.current?.focus()}}>{u.clear}</button>}</div>
+ <textarea id={pasteId} ref={field} rows={2} data-tool-input="paste" spellCheck={false} value={text} onChange={e=>check(e.target.value,target)} onPaste={e=>{const raw=e.clipboardData.getData('text/plain');if(raw){e.preventDefault();check(raw,target)}}}/>
  <div data-tool-output role="status">
  {!text&&!!length&&<>{u.expected}: {length} ({notation(character(target).codePointAt(0)!)})</>}
  {progress&&<>{u.checking} <progress max={text.length} value={progress[0]}/>{progress[1]&&` ${progress[1]} ${u.seconds}`}</>}

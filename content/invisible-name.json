@@ -1,0 +1,59 @@
+{
+  "title": "Invisible Name – Copy and Check Before Saving",
+  "description": "Try a blank display name with Hangul Filler. Copy your nickname draft back to check whether it contains the filler, a regular space or extra characters.",
+  "h1": "Try an invisible name",
+  "heroText": "Copy Hangul Filler, then paste your nickname draft back here to see what stayed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "test-display-name",
+      "title": "Test the whole display name before saving",
+      "body": "Copying and checking are free, with no sign-up, usage limit or paid tier.",
+      "items": [
+        {
+          "title": "Replace the entire nickname",
+          "body": "Open an editable nickname draft in the app you’re using. Here, choose Copy character. If the browser blocks the copy, select the character in the manual copy field and use your device’s Copy command. Back in the nickname field, select all and paste over the existing name."
+        },
+        {
+          "title": "Copy back from the draft",
+          "body": "Before saving, select all in the nickname field and copy. Return here and paste into Paste to check. The result appears automatically. If extra characters came back, look at the total count and the first difference to see where they begin."
+        }
+      ]
+    },
+    {
+      "id": "filler-or-space",
+      "title": "One character back: filler or ordinary space?",
+      "body": "Keep Hangul Filler (U+3164) selected here for both trials. Use the same nickname field and copy the whole draft back after each trial.",
+      "items": [
+        {
+          "title": "Try the copied filler",
+          "body": "Start with an empty nickname field and paste the copied filler. If it comes back unchanged, the result is Match: Expected 1, Actual 1."
+        },
+        {
+          "title": "Try the spacebar",
+          "body": "Clear the nickname field, then press the spacebar once. If the ordinary space comes back unchanged, the result is No match. Both counts are still 1, but the first difference is at position 1: expected U+3164, got U+0020."
+        }
+      ]
+    },
+    {
+      "id": "nothing-to-copy",
+      "title": "What if there’s nothing to copy back?",
+      "body": "If the draft is empty or you can’t select and copy its contents, the result is inconclusive. Your clipboard may still hold the original filler. Pasting it here could show a match without telling you what remained in the nickname field."
+    },
+    {
+      "id": "name-acceptance",
+      "title": "Does a match mean the name will be accepted?",
+      "body": "No. The checker compares only the text you paste here, in your browser, without uploading it. A match can’t tell you whether the platform will accept the name, keep it unchanged or display it as intended after saving. Check the platform’s naming rules before you save."
+    },
+    {
+      "id": "gap-between-letters",
+      "title": "Need a gap between letters instead?",
+      "body": "To keep your nickname visible and add a gap of your chosen length, use [Blank Space Text](/blank-space-text/). To try a different single character, see the choices on [Invisible Character](/)."
+    },
+    {
+      "id": "check-another-draft",
+      "title": "Check another draft",
+      "body": "Clear removes the previous sample and result, leaving the checker waiting for a paste. Your character selection stays the same. Copy the next draft afresh. If you paste again without clearing, the new sample replaces the old one.\n\n[Paste to check](#paste-to-check)"
+    }
+  ]
+}
