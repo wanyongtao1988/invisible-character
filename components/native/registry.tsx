@@ -26,6 +26,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/invisible-name/": HomePage,
+  "/invisible-text-iphone/": HomePage,
   "/privacy/": PrivacyPage,
   "/remove-invisible-characters/": HomePage,
   "/terms/": TermsPage,

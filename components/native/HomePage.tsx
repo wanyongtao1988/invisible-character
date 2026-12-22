@@ -25,7 +25,9 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  {s.steps&&<Points ordered items={s.steps.map(x=>({title:x.title,text:x.body}))}/>}
  </Section>);
  return <><SiteHeader config={config} route={route}/><main id="main" className={home?"display-title":undefined}>
- <HeroTool id="tool" title={content.h1} intro={content.heroText}>{route.path==="/remove-invisible-characters/"?<Cleaner u={u}/>:<BlankCheck u={u} multiple={multiple} pasteId={nickname?'paste-to-check':undefined}/>}</HeroTool>
+ <HeroTool id={route.routeArchetype==='article_guide'?'guide':'tool'} title={content.h1} intro={content.heroText}>{route.routeArchetype==='article_guide'?
+ <a className="ss-primary" href={content.ctas[0].href}>{content.ctas[0].label}</a>:
+ route.path==="/remove-invisible-characters/"?<Cleaner u={u}/>:<BlankCheck u={u} multiple={multiple} pasteId={nickname?'paste-to-check':undefined}/>}</HeroTool>
  {sections}
  </main><SiteFooter config={config}/></>
 }

@@ -1,0 +1,67 @@
+{
+  "title": "Invisible Text on iPhone: Copy and Check in Notes",
+  "description": "Copy a blank character in Safari, select it manually if needed, then paste it back from Notes to spot ordinary spaces and extra line breaks.",
+  "h1": "Invisible Text on iPhone",
+  "heroText": "An ordinary space and a Hangul Filler can look identical in Notes. Copy one character and check what comes back before using it in another app.",
+  "ctas": [
+    {
+      "label": "Open the copy tool",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "copy",
+      "title": "Copy in Safari",
+      "body": "In Safari or another iPhone browser, leave the tool set to Hangul Filler (U+3164). Tap Copy character and keep the tab open.",
+      "steps": [
+        {
+          "title": "If the browser blocks copying",
+          "body": "Tap Select manually. If the menu doesn’t appear, touch and hold the blank field, choose Select All if needed, then tap Copy."
+        },
+        {
+          "title": "Paste into a new note",
+          "body": "In Notes, tap the empty note and choose Paste. Leave the line blank otherwise. Don’t press Space or Return to see whether it worked."
+        },
+        {
+          "title": "Copy back from Notes",
+          "body": "Touch and hold in the note, choose Select All, then Copy. Return to the same browser tab and paste into Paste to check."
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Read the paste check",
+      "body": "[Open Paste to check](/#paste) with Hangul Filler selected. If the field already contains text, clear it first.",
+      "table": {
+        "columns": [
+          "What came back",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One U+3164",
+              "An exact match means Notes returned the original character. Check again after pasting into your destination app, which may trim it."
+            ]
+          },
+          {
+            "cells": [
+              "U+0020",
+              "That’s an ordinary space. Copy the original again instead of using the space bar."
+            ]
+          },
+          {
+            "cells": [
+              "U+000A or U+000D",
+              "The selection includes a line break. Remove the extra line in Notes and repeat the check."
+            ]
+          }
+        ],
+        "caption": "Character codes for the Notes check.",
+        "lastCheckedAt": "2026-12-22"
+      }
+    }
+  ]
+}

@@ -239,6 +239,34 @@
       "copyContractRef": "copy:d143b5261c182c724b3e8fa253cd1141f7ae59ca3d25c708e897f33213bf6554",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/invisible-text-iphone/",
+      "contentKey": "invisible-text-iphone",
+      "title": "Invisible Text on iPhone: Copy and Check in Notes",
+      "description": "Copy a blank character in Safari, select it manually if needed, then paste it back from Notes to spot ordinary spaces and extra line breaks.",
+      "index": true,
+      "canonical": "/invisible-text-iphone/",
+      "navLabel": "Invisible text on iPhone",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f350fb1ec83b2c846af7d388f5fd88daaf414924ee2e4039485796941cbffa91",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
     }
   ],
   "nav": [
@@ -744,6 +772,10 @@
         {
           "label": "Invisible name",
           "href": "/invisible-name/"
+        },
+        {
+          "label": "Invisible text on iPhone",
+          "href": "/invisible-text-iphone/"
         }
       ]
     },
