@@ -1,25 +1,28 @@
 {
-  "title": "Cookie Policy — Invisible Character",
-  "description": "Cookie Policy for Invisible Character: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Invisible Character. Practices change only after this page is updated.",
+  "title": "Cookies and Browser Data | Invisible Character",
+  "description": "How cookies differ from copied text and how to review site data for Invisible Character in your browser.",
+  "h1": "Cookies and browser data",
+  "heroText": "Cookies are small records stored by your browser for a site. The text tools compare and clean your paste locally without needing a sign-in cookie.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "review",
+      "title": "Review site data",
+      "body": "Open your browser’s privacy settings and search the site data list for invisiblecharacterkit.com to see what your browser currently holds. You can remove that entry without clearing data for every site."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "clipboard",
+      "title": "Clear copied text separately",
+      "body": "Deleting cookies won’t clear your clipboard or erase a downloaded text file. Check your device’s clipboard history and Downloads folder if you worked with sensitive text."
+    },
+    {
+      "id": "questions",
+      "title": "Ask about a record",
+      "body": "For questions about an entry, [contact the owner](/contact/) with the browser and cookie name, never its value. See the [privacy policy](/privacy/) for other data handling."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-18"
+    "@type": "WebPage"
   }
 }

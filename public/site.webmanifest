@@ -1,11 +1,11 @@
 {
   "name": "Invisible Character",
   "short_name": "Invisible Character",
-  "description": "Copy one blank character and paste it back to check its Unicode code point and count. Spot an ordinary space or an extra line break.",
+  "description": "Copy one invisible character and paste it back to check its Unicode number and count. Remove zero-width spaces from existing text in a separate tool.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#ffdf50",
+  "theme_color": "#ffdf50",
   "icons": [
     {
       "src": "/favicon.svg",

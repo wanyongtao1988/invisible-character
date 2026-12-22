@@ -1,45 +1,56 @@
 {
-  "title": "Privacy Policy — Invisible Character",
-  "description": "Privacy Policy for Invisible Character: data practices, commitments, and how to reach the operator.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Invisible Character. Practices change only after this page is updated.",
+  "title": "Invisible Character Privacy Policy",
+  "description": "See where your pasted text is processed, what happens to downloaded copies and how to send a privacy request.",
+  "h1": "Privacy policy",
+  "heroText": "Invisible Character is an independent site run by its owner.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "processing",
+      "title": "Text on your device",
+      "body": "Your browser processes your character choice, repeat count and pasted text for the current task. The site doesn’t upload your text or keep a history of it.",
+      "items": [
+        {
+          "title": "Comparison",
+          "body": "When you [check a paste](/), the comparison uses the text you put in the field. You decide what to paste."
+        },
+        {
+          "title": "Cleanup",
+          "body": "The cleaner keeps the original separate from the edited result so you can review both. Copies you save to the clipboard or download as a TXT file remain under your device’s control."
+        }
+      ]
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "The visitor's own browser processes tool inputs. No other party receives them."
+      "id": "usage",
+      "title": "Site usage",
+      "body": "We use aggregate activity counts, such as how often people check a paste or copy a result. We don’t use advertising or tracking cookies; see [Cookies](/cookies/) for browser settings."
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "Tool inputs are kept only for the request unless the visitor saves them. When that period ends, the data is deleted."
-    },
-    {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "requests",
+      "title": "Your privacy rights",
+      "body": "Use the [contact form](/contact/) to request access, correction or deletion of personal information. The site stores messages for the owner, so identify any earlier message by date and leave private text samples out of your request."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-18"
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Invisible Character",
+            "item": "https://invisiblecharacterkit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://invisiblecharacterkit.com/privacy/"
+          }
+        ]
+      }
+    ]
   }
 }

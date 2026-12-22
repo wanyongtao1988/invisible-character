@@ -1,4 +1,8 @@
 {
-  "available": [],
+  "available": [
+    "/images/entities/3164.svg",
+    "/images/entities/2800.svg",
+    "/images/entities/200b.svg"
+  ],
   "missing": []
 }

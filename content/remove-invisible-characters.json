@@ -1,0 +1,105 @@
+{
+  "title": "Remove Invisible Characters: Zero-Width Spaces | Invisible Character",
+  "description": "Remove invisible characters of one kind only: U+200B. Keep the original, check the removal count and copy or download the cleaned text.",
+  "h1": "Remove invisible characters: zero-width spaces only",
+  "heroText": "Remove invisible characters from a separate copy for free, right in your browser. Only U+200B (Zero Width Space) is deleted. Your original paste stays intact.",
+  "ctas": [
+    {
+      "label": "Remove zero-width spaces",
+      "href": "#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Try a two-letter test",
+      "body": "A product code can look like AB but fail an exact search because another character sits between the letters.",
+      "steps": [
+        {
+          "title": "Build the sample",
+          "body": "Type AB in a draft. [Copy one blank](/) using U+200B and paste it between A and B. The notation A[U+200B]B describes the sequence; don’t type the brackets or the code."
+        },
+        {
+          "title": "Check the report",
+          "body": "Paste the whole sample here. Expect one removal, first at position 2, and the cleaned text AB. The position refers to the original sequence, counting A as the first character."
+        },
+        {
+          "title": "Try the search again",
+          "body": "Replace the entire search term with the result. Pasting over just the visible B can leave the unwanted character in the search box."
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "title": "What stays in place",
+      "body": "Check the parts of your text where spacing carries meaning before replacing a longer passage.",
+      "items": [
+        {
+          "title": "Word spacing",
+          "body": "Two ordinary spaces between words stay two spaces. Tabs and nonbreaking spaces also survive, even at the beginning or end of a line."
+        },
+        {
+          "title": "Paragraphs",
+          "body": "Line breaks remain where you pasted them. A blank line between an address and a signature won’t disappear."
+        },
+        {
+          "title": "Joined emoji",
+          "body": "The joiner in 👩‍💻 is U+200D. It stays between the woman and laptop symbols so a compatible font can display them together."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Take the cleaned copy",
+      "body": "Copy the result to your clipboard for another app, or download a UTF-8 TXT file for a plain-text editor. If automatic copying fails, select the result and copy manually with your device’s menu."
+    },
+    {
+      "id": "return",
+      "title": "Have a passage ready?",
+      "body": "[Clean my text](#tool)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the report say zero removals?",
+      "answer": "There were no matching characters. A blank-looking mark could be Hangul Filler or Braille Pattern Blank. Compare a single suspect mark with a known sample before editing by hand."
+    },
+    {
+      "question": "Can the result be empty?",
+      "answer": "Yes. If the input consists entirely of the target character, the removal count equals the input length and there’s nothing left to paste."
+    },
+    {
+      "question": "When should I keep the original?",
+      "answer": "Keep it if the author deliberately added places for a long word to wrap. When you remove invisible characters at those points, the word may run past the edge of a narrow column."
+    },
+    {
+      "question": "Does this preserve document styling?",
+      "answer": "No. For a formatted document, replace only the affected word in the original editor rather than moving a whole page through plain text."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Invisible Character",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this preserve document styling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. For a formatted document, replace only the affected word in the original editor rather than moving a whole page through plain text."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

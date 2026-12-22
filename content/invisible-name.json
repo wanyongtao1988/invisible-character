@@ -1,59 +1,104 @@
 {
-  "title": "Invisible Name – Copy and Check Before Saving",
-  "description": "Try a blank display name with Hangul Filler. Copy your nickname draft back to check whether it contains the filler, a regular space or extra characters.",
-  "h1": "Try an invisible name",
-  "heroText": "Copy Hangul Filler, then paste your nickname draft back here to see what stayed.",
-  "ctas": [],
+  "title": "Invisible Name: Check Before Saving | Invisible Character",
+  "description": "Try an invisible name for free. Copy one blank, compare it with the text in your profile draft and see what a match means before saving.",
+  "h1": "Check an invisible name before saving",
+  "heroText": "Try an invisible name for free with one blank-looking character. The default is Hangul Filler (U+3164). Check what your profile field keeps before you commit to a name change.",
+  "ctas": [
+    {
+      "label": "Copy a name blank",
+      "href": "#tool",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "test-display-name",
-      "title": "Test the whole display name before saving",
-      "body": "Copying and checking are free, with no sign-up, usage limit or paid tier.",
-      "items": [
+      "id": "tool",
+      "title": "Test an unsaved draft",
+      "body": "Start with the display name people see on your profile. Leave your sign-in name alone, especially if it also forms part of your public profile link.",
+      "steps": [
         {
-          "title": "Replace the entire nickname",
-          "body": "Open an editable nickname draft in the app you’re using. Here, choose Copy character. If the browser blocks the copy, select the character in the manual copy field and use your device’s Copy command. Back in the nickname field, select all and paste over the existing name."
+          "title": "Keep a way back",
+          "body": "Write down your current spelling, including capitals and punctuation. Check for a waiting period or a fee for the next change before editing."
         },
         {
-          "title": "Copy back from the draft",
-          "body": "Before saving, select all in the nickname field and copy. Return here and paste into Paste to check. The result appears automatically. If extra characters came back, look at the total count and the first difference to see where they begin."
+          "title": "Replace the old name",
+          "body": "Select the whole display name and paste once. If the clipboard is blocked, select the blank here and use your device’s Copy command first."
+        },
+        {
+          "title": "Compare the draft",
+          "body": "Copy the contents of the name field back here for a local check. An exact match means the draft still contains the selected character. Only the app can decide whether to accept it when you save."
         }
       ]
     },
     {
-      "id": "filler-or-space",
-      "title": "One character back: filler or ordinary space?",
-      "body": "Keep Hangul Filler (U+3164) selected here for both trials. Use the same nickname field and copy the whole draft back after each trial.",
+      "id": "outcomes",
+      "title": "Read the result",
+      "body": "Use the actual count and the first difference to decide what to do next.",
       "items": [
         {
-          "title": "Try the copied filler",
-          "body": "Start with an empty nickname field and paste the copied filler. If it comes back unchanged, the result is Match: Expected 1, Actual 1."
+          "title": "Zero characters",
+          "body": "Try a visible letter in the draft and copy it back. If that succeeds, the field may be discarding blank text."
         },
         {
-          "title": "Try the spacebar",
-          "body": "Clear the nickname field, then press the spacebar once. If the ordinary space comes back unchanged, the result is No match. Both counts are still 1, but the first difference is at position 1: expected U+3164, got U+0020."
+          "title": "One different character",
+          "body": "Expected U+3164 but got U+0020? The draft contains a regular space instead. A blank preview alone would have missed that change."
+        },
+        {
+          "title": "Two characters",
+          "body": "Look for a leftover initial or a second paste. Clear the entire draft before retrying so the next comparison starts from an empty field."
+        },
+        {
+          "title": "A box on screen",
+          "body": "Even with a match, a font can show a box in place of the blank. Check the preview on the device where you expect people to read the name."
         }
       ]
     },
     {
-      "id": "nothing-to-copy",
-      "title": "What if there’s nothing to copy back?",
-      "body": "If the draft is empty or you can’t select and copy its contents, the result is inconclusive. Your clipboard may still hold the original filler. Pasting it here could show a match without telling you what remained in the nickname field."
-    },
-    {
-      "id": "name-acceptance",
-      "title": "Does a match mean the name will be accepted?",
-      "body": "No. The checker compares only the text you paste here, in your browser, without uploading it. A match can’t tell you whether the platform will accept the name, keep it unchanged or display it as intended after saving. Check the platform’s naming rules before you save."
-    },
-    {
-      "id": "gap-between-letters",
-      "title": "Need a gap between letters instead?",
-      "body": "To keep your nickname visible and add a gap of your chosen length, use [Blank Space Text](/blank-space-text/). To try a different single character, see the choices on [Invisible Character](/)."
-    },
-    {
-      "id": "check-another-draft",
-      "title": "Check another draft",
-      "body": "Clear removes the previous sample and result, leaving the checker waiting for a paste. Your character selection stays the same. Copy the next draft afresh. If you paste again without clearing, the new sample replaces the old one.\n\n[Paste to check](#paste-to-check)"
+      "id": "return",
+      "title": "Ready to test your draft?",
+      "body": "[Copy a blank for my name](#tool)"
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Does an invisible name hide my account?",
+      "answer": "No. Your handle, avatar and past messages can still identify you. Use the app’s privacy settings to control who can find your profile."
+    },
+    {
+      "question": "What if a visible name is required?",
+      "answer": "Use a readable nickname that follows the service’s rules. In shared spaces, a short name also helps others mention you and distinguish you from other participants."
+    },
+    {
+      "question": "Can I put a gap between initials?",
+      "answer": "If spacing is allowed, try [blank space text by length](/blank-space-text/) between the initials instead of replacing the whole name."
+    },
+    {
+      "question": "How do I undo a stray zero-width space?",
+      "answer": "[Clean a copy of your nickname](/remove-invisible-characters/) and check the spelling before putting it back in your profile."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Invisible Character",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does an invisible name hide my account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your handle, avatar and past messages can still identify you. Use the app’s privacy settings to control who can find your profile."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

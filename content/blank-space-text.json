@@ -1,36 +1,100 @@
 {
-  "title": "Blank Space Text – Copy by Length and Check Your Paste",
-  "description": "Copy 1 to 10,000 blank characters. Paste the text back to compare Unicode code point counts and find the first missing, changed or extra character.",
-  "h1": "Blank Space Text",
-  "heroText": "Choose a length, copy the blanks, then paste them back to check every character.",
+  "title": "Blank Space Text by Length | Invisible Character",
+  "description": "Copy blank space text from 1 to 10,000 characters long. Compare a paste with the original and find the first difference.",
+  "h1": "Copy blank space text by length",
+  "heroText": "Make blank space text by repeating one character 1 to 10,000 times for free. Paste it back to check the exact sequence in your browser without counting empty spaces by eye.",
   "ctas": [
-    { "label": "Try an invisible name", "href": "/invisible-name/" }
+    {
+      "label": "Copy blank text",
+      "href": "#tool",
+      "primary": true
+    }
   ],
   "sections": [
     {
-      "id": "equal-counts",
-      "title": "Why can ten blanks fail to match?",
-      "body": "The length of your blank space text tells you how many Unicode code points it contains. Each code point identifies a character. A Hangul Filler (U+3164) and an ordinary space (U+0020) each count as one, but the checker also compares the code points in order."
-    },
-    {
-      "id": "draft-check",
-      "title": "Blank text copy and paste: two draft checks",
-      "body": "Leave Length at 10 and the character set to Hangul Filler. Try both versions in the same draft.",
-      "steps": [
+      "id": "tool",
+      "title": "Choose the right gap",
+      "body": "The character count tells you how many copies you get. The font in your destination determines how wide they look.",
+      "items": [
         {
-          "title": "Keep all ten fillers",
-          "body": "Choose Copy blank text (10) and paste into an empty draft. Select all in the draft, copy again, then paste into the checker here. With all ten U+3164 characters intact, the result is Match: Expected 10, Actual 10."
+          "title": "Hangul Filler · U+3164",
+          "body": "Start here for a blank gap between two visible labels. Try it between A and B in a draft so you can see where the gap begins and ends."
         },
         {
-          "title": "Replace just the tenth filler",
-          "body": "Go to the end of the draft. Press Backspace once to keep the first nine fillers, then press the spacebar once. Select all in the draft and copy again. Clear the checker and paste back. The result is No match. Both counts are still 10, but the first difference is at position 10: expected U+3164, got U+0020."
+          "title": "Braille Pattern Blank · U+2800",
+          "body": "Use this for empty cells in a line of Braille patterns. A regular space can shift the next column if its width differs from the other cells."
+        },
+        {
+          "title": "Zero Width Space · U+200B",
+          "body": "Choose this when you want a possible line break inside a long string without adding a visible gap. More copies won’t make a wider margin."
         }
       ]
     },
     {
-      "id": "clipboard-faq",
-      "title": "Can I verify a blank text paste if I can’t copy from the draft?",
-      "body": "No. If you can’t copy from the draft, your clipboard may still hold the original blank text. Pasting that here can give you a match even if the app changed or removed the blanks. Only a fresh copy from the draft tells you what came back."
+      "id": "sample",
+      "title": "Check a four-character paste",
+      "body": "Two strings of equal length can contain different characters. A Unicode code point is the number that identifies each one.",
+      "steps": [
+        {
+          "title": "Make a short sample",
+          "body": "Copy four Hangul Fillers and paste them into an empty draft. Leave out surrounding labels and punctuation."
+        },
+        {
+          "title": "Bring the sample back",
+          "body": "Select just the pasted line, copy it from the draft and compare it here. An exact match means all four positions contain U+3164."
+        },
+        {
+          "title": "Read the first difference",
+          "body": "If position three shows U+0020 instead, the third filler is now an ordinary space. If the first four match but the actual count is five, look for a line feed after the last filler."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Ready for another length?",
+      "body": "[Copy a new length](#tool)"
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "What if the browser blocks copying?",
+      "answer": "Select the generated text and copy manually with your device’s Copy command. [MDN’s clipboard guide](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) explains when a browser can deny a write."
+    },
+    {
+      "question": "Can I split eight blanks across two lines?",
+      "answer": "Make four blanks, paste once on each line and add the break yourself in the destination. The break adds a character of its own."
+    },
+    {
+      "question": "How do I test a field with a length limit?",
+      "answer": "Try blank space text at the stated limit in an unsaved draft, then try one fewer. Count any visible prefix or suffix against the available room first."
+    },
+    {
+      "question": "What if I only need a profile name?",
+      "answer": "Use the [invisible name check](/invisible-name/) before saving rather than filling the whole name field."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Invisible Character",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I split eight blanks across two lines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Make four blanks, paste once on each line and add the break yourself in the destination. The break adds a character of its own."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

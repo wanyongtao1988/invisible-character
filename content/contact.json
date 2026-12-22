@@ -1,34 +1,37 @@
 {
-  "title": "Contact – Invisible Character",
-  "description": "Report a copy problem, suggest a blank character or send a privacy request.",
+  "title": "Contact | Invisible Character",
+  "description": "Contact the owner about a copy error, a cleanup result, a feature suggestion or a privacy request.",
   "h1": "Contact Invisible Character",
-  "heroText": "Use this form to write to the owner. There's no fixed reply time.",
+  "heroText": "Use this form to write to the owner. Include a reply address if you want an answer. There’s no fixed response time.",
   "ctas": [],
   "sections": [
     {
-      "id": "errors",
-      "title": "Unexpected result",
-      "body": "Include your device, browser and chosen character. Describe what you pasted using the expected and actual Unicode numbers rather than sending private text."
+      "id": "details",
+      "title": "What to include",
+      "body": "",
+      "items": [
+        {
+          "title": "Unexpected result",
+          "body": "Give the page, browser, a harmless sample input, the expected result and what happened instead. Use codes like U+200B for marks that won’t show up."
+        },
+        {
+          "title": "Feature suggestion",
+          "body": "Describe the text you start with and the change you need. Leave out private documents and passwords."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Identify the earlier message by date and reply address and say what you want removed. See the [privacy policy](/privacy/) for context."
+        }
+      ]
     },
     {
-      "id": "ideas",
-      "title": "Suggest a character",
-      "body": "Send its Unicode number if known and describe where you need it."
-    },
-    {
-      "id": "privacy",
-      "title": "Privacy requests",
-      "body": "Mention the date and subject of any earlier message and what you'd like changed or deleted."
-    },
-    {
-      "id": "limits",
+      "id": "outside",
       "title": "Other apps",
-      "body": "Only the app that rejected your nickname can review its decision or restore your account."
+      "body": "Only the other service can restore a username or review a rejected profile change."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Invisible Character"
+    "@type": "ContactPage"
   }
 }
