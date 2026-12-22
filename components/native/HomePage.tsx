@@ -70,7 +70,12 @@ Use &#x3164; only in HTML source. If you paste that code as plain text, the chec
  {home && s.id==='limits'&&<Comparison head={['Draft','If edge blanks are removed']} rows={[[ 'U+3164 + Alex','Alex'],['Alex + U+3164','Alex']]}/>}
  {home && s.id==='paste-results'&&<Comparison head={['Expected','Actual','Result']} rows={[['U+3164','U+3164','Match'],['U+3164','U+0020','No match']]}/>}
  {multiple && s.id==='equal-counts'&&<Comparison head={['First nine','Tenth','Result']} rows={[['9 × U+3164','U+3164','Match'],['9 × U+3164','U+0020','No match']]}/>}
- {s.items&&<Points items={s.items.map(({title,body})=>({title,text:body}))}/>}
+ {s.items&&<Points items={s.items.map(({title,body})=>({
+   title,
+   text: home && s.id==='character-choice' && title.includes('U+3164')
+     ? `${body} [Check an invisible name before saving](/invisible-name/).`
+     : body
+ }))}/>}
  {home && s.id==="manual-copy" && s.steps?
  <Comparison variant="steps" head={["Step","Desktop or phone"]} rows={s.steps.map(({title,body})=>[title,body])}/>:s.steps&&<Points items={s.steps.map(({title,body})=>({title,text:body}))} ordered/>}
  {multiple && s.id==='draft-check'&&<Comparison variant="draft" head={['Draft','Count','First difference']} rows={[['Ten fillers','10','None'],['Nine fillers + space','10','Position 10']]}/>}
