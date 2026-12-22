@@ -14,68 +14,68 @@
     {
       "id": "tool",
       "title": "Read the removal count",
-      "body": "Imagine a product code that looks like AB12 but fails an exact search. In this example, each bracketed label stands for one actual character, not letters to type.",
+      "body": "If a word looks right but a search skips it, a zero-width space may be splitting the letters. Paste the passage and the cleaner checks it immediately. It removes only U+200B, without changing the text in the original field.",
       "steps": [
         {
-          "title": "Trace the input",
-          "body": "Read A[U+200B]B1[U+200B]2 from left to right. The first unwanted character falls immediately after A, before the second visible letter."
+          "title": "Start with a short excerpt",
+          "body": "Include the words on either side of the suspected break. That gives you a way to find the same spot in the cleaned text."
         },
         {
-          "title": "Check the report",
-          "body": "Expect two removals and a first position of 2. The position points into the original, so look there rather than counting through the shorter result."
+          "title": "Locate the first removal",
+          "body": "The position counts from one in the original text. The removal count covers the whole passage, even when several spaces occur together."
         },
         {
-          "title": "Try the search again",
-          "body": "Search for AB12 using the clean copy. If the search still fails, compare the printed code for similar shapes such as a capital I and the digit 1."
+          "title": "Check the remaining count",
+          "body": "The tool counts Unicode code points, not visible symbols. A single emoji can account for several positions."
         }
       ]
     },
     {
       "id": "review",
       "title": "Check what stays",
-      "body": "Review the places where words meet before replacing a paragraph.",
+      "body": "Compare the result with the original before replacing anything. Removing an intentional break can change where a long line wraps.",
       "items": [
         {
-          "title": "Spaces and lines",
-          "body": "An ordinary space between two words remains, as do line breaks. If U+200B was the only separator, the words now touch. Insert a visible space where the sentence needs one."
+          "title": "Word spacing",
+          "body": "Ordinary spaces and nonbreaking spaces remain. If two words had only U+200B between them, add a regular space in your editor to keep them apart."
         },
         {
-          "title": "Emoji sequences",
-          "body": "A zero width joiner (U+200D) can connect parts of an emoji. It stays in place even when an adjacent zero width space disappears."
+          "title": "Lines and columns",
+          "body": "Tabs and line breaks stay in the text. The result box can wrap a long line on screen without adding another line break."
         },
         {
-          "title": "Intentional breaks",
-          "body": "Keep the original if a writer used invisible break opportunities in a long word and the revised line wrapping makes the passage harder to read."
+          "title": "Joined characters",
+          "body": "The zero-width joiner U+200D stays in place. Some emoji and writing systems use it to connect adjacent characters."
         }
       ]
     },
     {
       "id": "export",
       "title": "Save the clean copy",
-      "body": "Copy the result to the clipboard or select it manually if copying fails. For a plain text file, download the UTF-8 TXT version and give it a different filename from the source."
+      "body": "Copy the cleaned text to paste it back into your editor, or download cleaned.txt as UTF-8 plain text. Neither option carries fonts or formatting. If the browser blocks clipboard access, use the system Copy command on the selected result."
     },
     {
       "id": "return",
       "title": "Clean a passage",
-      "body": "Which text would you like to check?"
+      "body": "Clear the current text to start again, or edit the original to see the counts update as you type."
     }
   ],
   "faq": [
     {
       "question": "What does zero removals mean?",
-      "answer": "The input contained no U+200B. Other blank characters such as Hangul Filler can still be present. For a known single blank, [compare it with the expected character](/)."
+      "answer": "The passage contains no U+200B. A different blank, such as Hangul Filler, may still be present. You can [check a single invisible character](/) against a known blank."
     },
     {
-      "question": "Why does the text still say U+200B?",
-      "answer": "The printed notation consists of six visible characters. Delete that label in your editor if it came from a reference sheet."
+      "question": "Why can I still see U+200B in the result?",
+      "answer": "The six characters you can read spell out a Unicode label. The cleaner removes the actual invisible space, not its written name."
     },
     {
-      "question": "Can the result be empty?",
-      "answer": "Yes. A sample made entirely of [repeated U+200B characters](/blank-space-text/) leaves nothing to paste."
+      "question": "Why is there nothing to copy?",
+      "answer": "If the input consisted entirely of [repeated zero-width spaces](/blank-space-text/), removing them leaves an empty result. The original remains available above."
     },
     {
-      "question": "Can I keep some occurrences?",
-      "answer": "Paste only the affected excerpt. Replace that excerpt in your document and leave the surrounding paragraphs alone."
+      "question": "Can I keep some of the spaces?",
+      "answer": "Clean just the part you want to change. Replace that selection in the document and leave the rest alone."
     }
   ],
   "schema": {

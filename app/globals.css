@@ -111,3 +111,7 @@ header nav a[aria-current=page]{text-decoration:underline;text-underline-offset:
 .wordmark,header nav a:not([aria-current=page]){text-decoration:none;color:var(--text)}
 header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 footer{background:var(--surface-alt)}
+
+.ss-tool:has(.selection) .ss-action {align-items:center}
+.ss-tool:has(.selection) .ss-primary {margin-inline:auto;min-inline-size:min(100%,18rem)}
+.policy td p {margin-block:1em 0}
