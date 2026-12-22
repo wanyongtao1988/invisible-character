@@ -35,7 +35,7 @@ export function BlankCheck({u,multiple=false,pasteId='paste'}:{u:UiStrings;multi
  result(r);setProgress(undefined);track('task_complete');
  }catch{if(!token.signal.aborted){fail(true);setProgress(undefined);track('task_error',{reason:'compare'})}}
  }
- return <div data-tool={multiple?"repeat":"copy-one"} data-capability={multiple?"repeat":"copy-one"} data-operation={multiple?"repeat":"copy-one"} data-shipsite-manual-tasks data-error={failed?"compare":notice===fallback?"clipboard":undefined} data-state={failed?"error":progress?"working":report?"success":notice===u.copying?"working":notice===u.copied?"success":notice===fallback?"error":"idle"}><ToolFrame label={u.copy} className="mint">
+ return <div data-tool={multiple?"repeat":"one"} data-capability={multiple?"repeat":"one"} data-operation={multiple?"repeat":"one"} data-shipsite-manual-tasks data-error={failed?"compare":notice===fallback?"clipboard":undefined} data-state={failed?"error":progress?"working":report?"success":notice===u.copying?"working":notice===u.copied?"success":notice===fallback?"error":"idle"}><ToolFrame label={u.copy} className="mint">
  <div className="loop">
  {multiple&&<>
  <label htmlFor="length"><strong>Length (1–10,000)</strong></label>
@@ -49,7 +49,7 @@ export function BlankCheck({u,multiple=false,pasteId='paste'}:{u:UiStrings;multi
  <strong className="readout">{choices.find(([id])=>id===target)?.[1]} <code>U+{target}</code></strong>
  <PrimaryAction disabled={!length} data-tool-run aria-busy={notice===u.copying} onClick={copy}>{notice===u.copying||notice===u.copied?notice:multiple?`Copy blank text${length?` (${length})`:""}`:u.copy}</PrimaryAction>
  <div className="alternatives"><button type="button" disabled={!length} onClick={()=>manual(multiple?"Use Copy on the selected text.":u.select)}>{u.manual}</button>
- <details><summary>{u.change}</summary><select data-tool-input="character" aria-label={u.change} value={target} disabled={notice===u.copying} onChange={e=>{setNotice('');setTarget(e.target.value);check(text,e.target.value)}}>{choices.map(([hex,name])=><option key={hex} value={hex}>{name} · U+{hex}</option>)}</select></details></div>
+ <details><summary>{u.change}</summary><select data-tool-input="choice" aria-label={u.change} value={target} disabled={notice===u.copying} onChange={e=>{setNotice('');setTarget(e.target.value);check(text,e.target.value)}}>{choices.map(([hex,name])=><option key={hex} value={hex}>{name} · U+{hex}</option>)}</select></details></div>
  <div role="status">{notice!==u.copying&&notice!==u.copied&&notice}</div>
  <div className="pasteLabel"><label htmlFor={pasteId}>{u.paste}</label>{text&&<button onClick={()=>{check('',target);field.current?.focus()}}>{u.clear}</button>}</div>
  <textarea id={pasteId} ref={field} rows={2} data-tool-input="paste" spellCheck={false} value={text} onChange={e=>check(e.target.value,target)} onPaste={e=>{const raw=e.clipboardData.getData('text/plain');if(raw){e.preventDefault();check(raw,target)}}}/>

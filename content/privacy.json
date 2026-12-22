@@ -29,6 +29,11 @@
       "id": "rights",
       "title": "Messages and privacy rights",
       "body": "The site stores messages you send through the [contact form](/contact/) for the owner to review. To request access, correction or deletion, identify your message by date and subject and describe what you want changed without including private clipboard contents."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
