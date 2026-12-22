@@ -1,25 +1,23 @@
 {
-  "title": "Cookie Policy — Invisible Character",
-  "description": "Cookie Policy for Invisible Character: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy | Invisible Character",
+  "description": "How local text checks differ from browser cookies and how to manage stored site data.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Invisible Character. Practices change only after this page is updated.",
+  "heroText": "Cookies are small pieces of site data your browser can store. Invisible Character does not need cookies to compare pasted characters.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "clipboard",
+      "title": "Clipboard contents",
+      "body": "Clearing cookies does not erase copied text. Replace a blank clipboard entry by copying a visible word."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "settings",
+      "title": "Manage site data",
+      "body": "In your browser’s privacy settings, find invisiblecharacterkit.com to inspect or clear stored cookies. See the [privacy policy](/privacy/) for information about messages you send through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-22"
+    "@type": "WebPage"
   }
 }

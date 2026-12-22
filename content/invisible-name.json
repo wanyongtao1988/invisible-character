@@ -1,11 +1,11 @@
 {
   "title": "Invisible Name: Check Before Saving | Invisible Character",
-  "description": "Try an invisible name for free. Copy one blank, compare it with the text in your profile draft and see what a match means before saving.",
-  "h1": "Check an invisible name before saving",
-  "heroText": "Try an invisible name for free with one blank-looking character. The default is Hangul Filler (U+3164). Check what your profile field keeps before you commit to a name change.",
+  "description": "Try an invisible name in a draft. Copy one blank character and check what comes back before changing your profile.",
+  "h1": "Check an Invisible Name",
+  "heroText": "Try an invisible name for free with one Hangul Filler (U+3164). The local check tells you what came back from a draft, not whether the app will accept your name.",
   "ctas": [
     {
-      "label": "Copy a name blank",
+      "label": "Copy character",
       "href": "#tool",
       "primary": true
     }
@@ -13,92 +13,107 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Try a blank in an unsaved name",
-      "body": "Use the display name that appears beside your posts. Leave the sign-in name alone, especially if changing it would also change your public profile link.",
+      "title": "Test an editable draft",
+      "body": "Use a display name field where you can cancel the edit. If changes take effect as you type, skip this test on your live profile.",
       "steps": [
         {
-          "title": "Save the current spelling",
-          "body": "Write down capitals and punctuation. Check whether the app charges for a second edit or makes you wait before you can change back."
+          "title": "Keep your current spelling",
+          "body": "Write down your existing name, including capital letters and punctuation, before clearing the field. Check for any waiting period or fee for changing it back."
         },
         {
-          "title": "Replace the entire draft",
-          "body": "Copy one blank here. If the browser blocks clipboard access, select the blank and use Copy in your device’s menu. Select the whole display name in the app and paste once."
+          "title": "Paste once",
+          "body": "Copy the blank character here. If the browser blocks copying, select the character manually and use Copy. Paste into the empty draft without adding quotation marks."
         },
         {
-          "title": "Check before saving",
-          "body": "Select the contents of the draft, copy them and paste them back here. A match means the character survived the trip through the field. The app can still reject it when you save."
+          "title": "Copy from the draft",
+          "body": "Select the entire field and copy it back here for comparison. If nothing can be selected, stop: pasting again could just return the old clipboard contents."
         }
       ]
     },
     {
-      "id": "outcomes",
-      "title": "What came back from the draft?",
-      "body": "Read the actual count first. If the count is right but the result differs, compare the two Unicode numbers at the first difference.",
+      "id": "results",
+      "title": "Read the returned name",
+      "body": "Compare the expected character with the actual text before deciding whether to keep the draft.",
       "items": [
         {
-          "title": "No characters",
-          "body": "Try returning a visible letter from the same field. If that works, the app may be dropping blank characters."
-        },
-        {
           "title": "One different character",
-          "body": "If you copied U+3164 and got U+0020, your draft now contains an ordinary space. Both can look blank in the preview."
+          "body": "If you expected U+3164 but got U+0020, the first difference is at position one. The field contains an ordinary space even if the preview looks unchanged."
         },
         {
           "title": "Two characters",
-          "body": "Look for an initial left over from the old name or a second paste. Clear the full draft before trying again."
+          "body": "If the filler comes back followed by a line feed, the extra character starts at position two. Cancel the edit and check the source selection for a trailing newline."
         },
         {
-          "title": "A box instead of a blank",
-          "body": "If the numbers match, the font may be showing a missing character symbol. Check the profile preview on another device before keeping the change."
+          "title": "Exact match",
+          "body": "Look at the profile preview for a box or placeholder. Even unchanged text can look different in the font other people see."
         }
       ]
     },
     {
       "id": "return",
-      "title": "Ready to test your draft?",
-      "body": "[Copy a blank for my name](#tool)"
+      "title": "Try a draft name",
+      "body": "Which character would you like to try?"
     }
   ],
   "faq": [
     {
-      "question": "Does an invisible name hide my account?",
-      "answer": "No. Your handle, avatar and past messages can still identify you. Use the app’s privacy settings to control who can find your profile."
+      "question": "Will a blank name hide my account?",
+      "answer": "No. Your picture, handle or account number may still identify you. Use the app’s privacy settings to manage who can find you."
     },
     {
-      "question": "What if a visible name is required?",
-      "answer": "Use a readable nickname that follows the service’s rules. In shared spaces, a short name also helps others mention you and distinguish you from other participants."
+      "question": "What if the app requires a visible name?",
+      "answer": "Choose a readable nickname that follows its rules. If the field asks for a unique username, treat that separately from the display label."
     },
     {
-      "question": "Can I put a gap between initials?",
-      "answer": "If spacing is allowed, try [blank space text by length](/blank-space-text/) between the initials instead of replacing the whole name."
+      "question": "Can I test a gap between initials?",
+      "answer": "Yes. For a permitted separator, put the blank between two letters in a private draft. Use [blank space text by length](/blank-space-text/) to compare different gap sizes."
     },
     {
-      "question": "How do I undo a stray zero-width space?",
-      "answer": "[Clean a copy of your nickname](/remove-invisible-characters/) and check the spelling before putting it back in your profile."
+      "question": "Which other characters can I check?",
+      "answer": "Braille Pattern Blank (U+2800) and Zero Width Space (U+200B) are alternatives. See [how to choose an invisible character](/) for their different uses."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Invisible Character",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does an invisible name hide my account?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Your handle, avatar and past messages can still identify you. Use the app’s privacy settings to control who can find your profile."
-            }
+    "@type": "SoftwareApplication",
+    "name": "Invisible Name",
+    "url": "https://invisiblecharacterkit.com/invisible-name/",
+    "hasPart": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will a blank name hide my account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your picture, handle or account number may still identify you. Use the app’s privacy settings to manage who can find you."
           }
-        ]
-      }
-    ]
+        },
+        {
+          "@type": "Question",
+          "name": "What if the app requires a visible name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a readable nickname that follows its rules. If the field asks for a unique username, treat that separately from the display label."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I test a gap between initials?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. For a permitted separator, put the blank between two letters in a private draft. Use blank space text by length to compare different gap sizes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which other characters can I check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Braille Pattern Blank (U+2800) and Zero Width Space (U+200B) are alternatives. See how to choose an invisible character for their different uses."
+          }
+        }
+      ]
+    }
   }
 }

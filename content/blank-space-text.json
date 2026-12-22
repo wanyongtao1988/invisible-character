@@ -1,8 +1,8 @@
 {
   "title": "Blank Space Text by Length | Invisible Character",
-  "description": "Copy blank space text from 1 to 10,000 characters long. Compare a paste with the original and find the first difference.",
-  "h1": "Copy blank space text by length",
-  "heroText": "Make blank space text by repeating one character 1 to 10,000 times for free. Paste it back to check the exact sequence in your browser without counting empty spaces by eye.",
+  "description": "Copy blank space text from 1 to 10,000 characters long and compare the pasted length with the original.",
+  "h1": "Blank Space Text by Length",
+  "heroText": "Make blank space text for free by repeating one character 1 to 10,000 times. Choose Hangul Filler (U+3164), Braille Pattern Blank (U+2800) or Zero Width Space (U+200B).",
   "ctas": [
     {
       "label": "Copy blank text",
@@ -13,88 +13,107 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Choose the right gap",
-      "body": "Set the length to the number of characters you need. The copy button shows that count, not a width in pixels. Open the character selector to change what repeats.",
-      "items": [
+      "title": "Plan the character count",
+      "body": "Suppose you want a test string exactly twelve characters long, including the letters A and B at either end. The blank part needs ten characters.",
+      "steps": [
         {
-          "title": "Hangul Filler (U+3164)",
-          "body": "Try this first for a gap between two words. In a draft, type A and B and paste between them to see how much room the fillers take up in that font."
+          "title": "Make the middle",
+          "body": "Use ten copies of Hangul Filler. Paste them between A and B in a spare document without pressing the space bar on either side."
         },
         {
-          "title": "Braille Pattern Blank (U+2800)",
-          "body": "Choose this to leave cells empty in a row of Braille patterns. An ordinary space may take up less room than the surrounding cells and shift the next column."
+          "title": "Check just the gap",
+          "body": "Select from immediately after A to just before B. Copy that selection back here for a local comparison against the ten original characters."
         },
         {
-          "title": "Zero Width Space (U+200B)",
-          "body": "This marks a possible line break without adding a visible gap. Even a long run of these characters won’t push two labels apart."
+          "title": "Read the result",
+          "body": "An exact match means every position contains the expected Unicode code point, the number that identifies a character. Leave the letters out of the final copy if you only need the gap."
         }
       ]
     },
     {
-      "id": "sample",
-      "title": "Check a four-character paste",
-      "body": "A count of four alone can’t tell you whether the draft kept the same four characters. The checker compares the Unicode number at each position.",
-      "steps": [
+      "id": "differences",
+      "title": "Find the first difference",
+      "body": "Use the first mismatch to decide which end of the selection to adjust.",
+      "items": [
         {
-          "title": "Make a short sample",
-          "body": "Set the length to 4 and choose Hangul Filler. Copy the blank text and paste it on a line by itself in an empty draft."
+          "title": "Nine returned",
+          "body": "If all nine match, the sequence ends one short. With identical characters you cannot tell which copy went missing."
         },
         {
-          "title": "Copy the line back",
-          "body": "Select only the blanks in your draft. Paste them into the comparison field without changing the length or character. A match means all four positions contain U+3164."
+          "title": "Ten returned",
+          "body": "If position six contains a regular space (U+0020), the length looks right even though the middle changed. Replace the whole run rather than counting cursor movements."
         },
         {
-          "title": "Read the first difference",
-          "body": "U+0020 at position 3 means an ordinary space took the third filler’s place. If all four match but the checker finds a fifth character, look for a line break at the end of your selection."
+          "title": "Eleven returned",
+          "body": "A line feed at position eleven means the selection extends onto the next line. Stop before the paragraph break when copying again."
         }
       ]
     },
     {
       "id": "return",
-      "title": "Ready for another length?",
-      "body": "[Copy a new length](#tool)"
+      "title": "Make another length",
+      "body": "How many blanks do you need?"
     }
   ],
   "faq": [
     {
-      "question": "What if the browser blocks copying?",
-      "answer": "Select the generated text and copy manually with your device’s Copy command. [MDN’s clipboard guide](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) explains when a browser can deny a write."
+      "question": "Will doubling the count double the gap?",
+      "answer": "Not necessarily. Width depends on the font and the character. Repeating U+200B adds no visible padding. For aligned columns, use a table in your document instead."
     },
     {
-      "question": "Can I split eight blanks across two lines?",
-      "answer": "Make four blanks, paste once on each line and add the break yourself in the destination. The break adds a character of its own."
+      "question": "Can I mix two kinds of blanks?",
+      "answer": "Join separate runs in your editor. For a single separator between them, [copy one invisible character](/)."
     },
     {
-      "question": "How do I test a field with a length limit?",
-      "answer": "Try blank space text at the stated limit in an unsaved draft, then try one fewer. Count any visible prefix or suffix against the available room first."
+      "question": "What if copying fails?",
+      "answer": "Select the entire output and copy manually with your device’s Copy command. A partial selection is easy to miss when the result wraps over several lines."
     },
     {
-      "question": "What if I only need a profile name?",
-      "answer": "Use the [invisible name check](/invisible-name/) before saving rather than filling the whole name field."
+      "question": "Should I fill a profile field to its limit?",
+      "answer": "No. A maximum tells you how much fits, not how much you need. Start with an [invisible name test](/invisible-name/) before trying a longer value."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Invisible Character",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I split eight blanks across two lines?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Make four blanks, paste once on each line and add the break yourself in the destination. The break adds a character of its own."
-            }
+    "@type": "SoftwareApplication",
+    "name": "Blank Space Text",
+    "url": "https://invisiblecharacterkit.com/blank-space-text/",
+    "hasPart": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will doubling the count double the gap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Width depends on the font and the character. Repeating U+200B adds no visible padding. For aligned columns, use a table in your document instead."
           }
-        ]
-      }
-    ]
+        },
+        {
+          "@type": "Question",
+          "name": "Can I mix two kinds of blanks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Join separate runs in your editor. For a single separator between them, copy one invisible character."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if copying fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select the entire output and copy manually with your device’s Copy command. A partial selection is easy to miss when the result wraps over several lines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I fill a profile field to its limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A maximum tells you how much fits, not how much you need. Start with an invisible name test before trying a longer value."
+          }
+        }
+      ]
+    }
   }
 }

@@ -1,33 +1,24 @@
 {
   "title": "Contact | Invisible Character",
-  "description": "Contact the owner about a copy error, a cleanup result, a feature suggestion or a privacy request.",
+  "description": "Report a copy issue, suggest a change or ask about a previous message.",
   "h1": "Contact Invisible Character",
-  "heroText": "Use this form to write to the owner. Include a reply address if you want an answer. There’s no fixed response time.",
+  "heroText": "Use this form to write to the site owner. Include a reply address if you need an answer. There’s no fixed response time.",
   "ctas": [],
   "sections": [
     {
-      "id": "details",
-      "title": "What to include",
-      "body": "",
-      "items": [
-        {
-          "title": "Unexpected result",
-          "body": "Give the page, browser, a harmless sample input, the expected result and what happened instead. Use codes like U+200B for marks that won’t show up."
-        },
-        {
-          "title": "Feature suggestion",
-          "body": "Describe the text you start with and the change you need. Leave out private documents and passwords."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Identify the earlier message by date and reply address and say what you want removed. See the [privacy policy](/privacy/) for context."
-        }
-      ]
+      "id": "report",
+      "title": "Report a wrong result",
+      "body": "Include the page, device, browser, a nonprivate sample input and the expected and actual results. Describe blanks by code point if possible."
     },
     {
-      "id": "outside",
-      "title": "Other apps",
-      "body": "Only the other service can restore a username or review a rejected profile change."
+      "id": "requests",
+      "title": "Other requests",
+      "body": "For a suggestion, describe the task you couldn’t finish. For privacy or deletion requests, identify your earlier message by date and subject."
+    },
+    {
+      "id": "limits",
+      "title": "Account help",
+      "body": "Only the app that manages your profile can restore a name or review a naming restriction."
     }
   ],
   "schema": {
