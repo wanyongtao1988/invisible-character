@@ -17,6 +17,7 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+ original:"Original text",cleaned:"Cleaned text",remove:"Remove zero-width spaces",needText:"Paste text to begin",removed:"Removed",keptCount:"Code points kept",firstRemoved:"First removal:",emptyClean:"The cleaned text is empty.",copyClean:"Copy cleaned text",downloadClean:"Download cleaned.txt",questions:"Frequently asked questions",
  message:'Message',email:'Reply email (optional)',submit:'Send message',pending:'Sending…',stored:'Message received and stored.',failed:'Could not confirm storage. Check your message and email and try again.',limit:'Too many messages. Try again in ten minutes.',contact:'Contact the owner',
  exampleSpace:'Try an extra space',exampleCredit:'Unicode example by Invisible Character',
  seconds:'seconds remaining',again:'Paste again',end:'End',

@@ -29,6 +29,11 @@
       "id": "requests",
       "title": "Your privacy rights",
       "body": "Use the [contact form](/contact/) to request access, correction or deletion of personal information. The site stores messages for the owner, so identify any earlier message by date and leave private text samples out of your request."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
