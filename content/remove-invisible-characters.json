@@ -13,51 +13,51 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Try a two-letter test",
-      "body": "A product code can look like AB but fail an exact search because another character sits between the letters.",
+      "title": "Why a search for AB can fail",
+      "body": "A product code can look like AB and still contain three characters. Try this test to see whether a Zero Width Space is getting in the way.",
       "steps": [
         {
-          "title": "Build the sample",
-          "body": "Type AB in a draft. [Copy one blank](/) using U+200B and paste it between A and B. The notation A[U+200B]B describes the sequence; don’t type the brackets or the code."
+          "title": "Make a search term",
+          "body": "Type AB in a draft. [Copy one blank](/) with Zero Width Space selected and paste it between the letters. Typing the six characters U+200B instead won’t work: that’s a label, not the character."
         },
         {
-          "title": "Check the report",
-          "body": "Paste the whole sample here. Expect one removal, first at position 2, and the cleaned text AB. The position refers to the original sequence, counting A as the first character."
+          "title": "Paste the whole code here",
+          "body": "Look for one removal at position 2. The cleaner counts from 1 in the original text, so A comes first, the hidden character comes second and B comes third. The result keeps two code points: AB."
         },
         {
-          "title": "Try the search again",
-          "body": "Replace the entire search term with the result. Pasting over just the visible B can leave the unwanted character in the search box."
+          "title": "Replace the entire search term",
+          "body": "Use Copy cleaned text, then select the old search term before pasting. Replacing only the visible B can leave the hidden character behind."
         }
       ]
     },
     {
       "id": "kept",
-      "title": "What stays in place",
-      "body": "Check the parts of your text where spacing carries meaning before replacing a longer passage.",
+      "title": "What stays in the text?",
+      "body": "The cleaner removes only U+200B. A count of zero means that particular character wasn’t present, even if you can still see an unusual gap.",
       "items": [
         {
           "title": "Word spacing",
-          "body": "Two ordinary spaces between words stay two spaces. Tabs and nonbreaking spaces also survive, even at the beginning or end of a line."
+          "body": "Two ordinary spaces stay two spaces. Tabs and nonbreaking spaces stay in place, including at the start and end of a line."
         },
         {
           "title": "Paragraphs",
-          "body": "Line breaks remain where you pasted them. A blank line between an address and a signature won’t disappear."
+          "body": "Line breaks survive the cleanup. A blank line between an address and a signature will still be there in the downloaded file."
         },
         {
-          "title": "Joined emoji",
-          "body": "The joiner in 👩‍💻 is U+200D. It stays between the woman and laptop symbols so a compatible font can display them together."
+          "title": "Joined emoji and letters",
+          "body": "The joiner in 👩‍💻 is U+200D. It lets a compatible font show the woman and laptop together. The cleaner also keeps U+200C, which can prevent adjacent letters from joining."
         }
       ]
     },
     {
       "id": "export",
-      "title": "Take the cleaned copy",
-      "body": "Copy the result to your clipboard for another app, or download a UTF-8 TXT file for a plain-text editor. If automatic copying fails, select the result and copy manually with your device’s menu."
+      "title": "Save a plain-text copy",
+      "body": "Download cleaned.txt to keep a UTF-8 copy of the result. If your browser blocks clipboard access, use your device’s Copy command on the selected result. Clear empties both fields for the next passage."
     },
     {
       "id": "return",
-      "title": "Have a passage ready?",
-      "body": "[Clean my text](#tool)"
+      "title": "Have another passage?",
+      "body": "[Remove invisible characters](#tool)"
     }
   ],
   "faq": [

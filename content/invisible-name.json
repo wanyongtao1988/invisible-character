@@ -13,43 +13,43 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Test an unsaved draft",
-      "body": "Start with the display name people see on your profile. Leave your sign-in name alone, especially if it also forms part of your public profile link.",
+      "title": "Try a blank in an unsaved name",
+      "body": "Use the display name that appears beside your posts. Leave the sign-in name alone, especially if changing it would also change your public profile link.",
       "steps": [
         {
-          "title": "Keep a way back",
-          "body": "Write down your current spelling, including capitals and punctuation. Check for a waiting period or a fee for the next change before editing."
+          "title": "Save the current spelling",
+          "body": "Write down capitals and punctuation. Check whether the app charges for a second edit or makes you wait before you can change back."
         },
         {
-          "title": "Replace the old name",
-          "body": "Select the whole display name and paste once. If the clipboard is blocked, select the blank here and use your device’s Copy command first."
+          "title": "Replace the entire draft",
+          "body": "Copy one blank here. If the browser blocks clipboard access, select the blank and use Copy in your device’s menu. Select the whole display name in the app and paste once."
         },
         {
-          "title": "Compare the draft",
-          "body": "Copy the contents of the name field back here for a local check. An exact match means the draft still contains the selected character. Only the app can decide whether to accept it when you save."
+          "title": "Check before saving",
+          "body": "Select the contents of the draft, copy them and paste them back here. A match means the character survived the trip through the field. The app can still reject it when you save."
         }
       ]
     },
     {
       "id": "outcomes",
-      "title": "Read the result",
-      "body": "Use the actual count and the first difference to decide what to do next.",
+      "title": "What came back from the draft?",
+      "body": "Read the actual count first. If the count is right but the result differs, compare the two Unicode numbers at the first difference.",
       "items": [
         {
-          "title": "Zero characters",
-          "body": "Try a visible letter in the draft and copy it back. If that succeeds, the field may be discarding blank text."
+          "title": "No characters",
+          "body": "Try returning a visible letter from the same field. If that works, the app may be dropping blank characters."
         },
         {
           "title": "One different character",
-          "body": "Expected U+3164 but got U+0020? The draft contains a regular space instead. A blank preview alone would have missed that change."
+          "body": "If you copied U+3164 and got U+0020, your draft now contains an ordinary space. Both can look blank in the preview."
         },
         {
           "title": "Two characters",
-          "body": "Look for a leftover initial or a second paste. Clear the entire draft before retrying so the next comparison starts from an empty field."
+          "body": "Look for an initial left over from the old name or a second paste. Clear the full draft before trying again."
         },
         {
-          "title": "A box on screen",
-          "body": "Even with a match, a font can show a box in place of the blank. Check the preview on the device where you expect people to read the name."
+          "title": "A box instead of a blank",
+          "body": "If the numbers match, the font may be showing a missing character symbol. Check the profile preview on another device before keeping the change."
         }
       ]
     },

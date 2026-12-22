@@ -13,31 +13,26 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Where to paste",
-      "body": "You can go straight to the app where you need the blank. For a check first, paste here in your browser before copying anything else, even the name of the character.",
+      "title": "Copy a blank and check what came back",
+      "body": "A blank field can hold a character even when you see nothing. To find out what an app actually saved, compare a copy from that app with the blank you chose here.",
       "steps": [
-        {
-          "title": "Start with a clean field",
-          "body": "Select any previous text in the destination field if you mean to replace it. If you want to insert a blank inside a word instead, put the cursor between the two letters you want to separate."
-        },
-        {
-          "title": "Paste once",
-          "body": "Use Ctrl+V on Windows, Command+V on a Mac or Paste from the touch menu on a phone. Resist the urge to paste again if the cursor barely moves. A second paste can add another copy where you meant to put just one."
-        }
+        "Copy the default Hangul Filler, or open the character choices and select another blank before copying.",
+        "Paste into the destination. If you’re testing a saved value, reopen it and copy the contents of the field.",
+        "Paste that copy into the checker. Look for an exact match before assuming the character survived."
       ]
     },
     {
       "id": "character-choice",
-      "title": "Which blank fits?",
-      "body": "Start with Hangul Filler, the default, if you want an invisible character that isn’t a regular space. If you’re following instructions that give a number, use that number to choose instead.",
+      "title": "Which blank do you need?",
+      "body": "Start with the job the character has to do. A blank Braille cell occupies a position in a pattern. A zero-width space can let a word wrap without adding room between letters.",
       "items": [
         {
           "title": "For ordinary writing",
-          "body": "Use the space bar between words in a sentence. A special blank can make it harder for someone else to reproduce your text by typing what they see."
+          "body": "Use the space bar between words. It inserts U+0020, the space most text editors expect when they split a sentence into words."
         },
         {
           "title": "For a narrow column",
-          "body": "Try the zero-width option between two parts of a long label. Compare the label at different widths before publishing, especially if a break in the middle would change how people read it."
+          "body": "Test a zero-width space at a natural break in a long label. Resize the column to check where the line wraps, then try searching for the whole label."
         }
       ],
       "table": {
@@ -93,113 +88,100 @@
     },
     {
       "id": "numbers",
-      "title": "Reading the U+ notation",
-      "body": "A Unicode code point is the number for a character. As the [MDN glossary](https://developer.mozilla.org/en-US/docs/Glossary/Code_point) explains, the capital letter A has the number U+0041.",
+      "title": "Why the number matters",
+      "body": "Unicode gives each character a number called a code point. Two blanks can take up the same room in your font and still have different numbers. The checker compares those numbers in order.",
       "items": [
         {
-          "title": "A label you can see",
-          "body": "Typing U+0041 gives you six visible characters: U, a plus sign and four digits. The same distinction matters when the character you want has no visible shape."
+          "title": "A visible label",
+          "body": "U+3164 identifies Hangul Filler. Typing those six visible characters into the checker produces six code points, rather than the one you get with the copy button."
         },
         {
-          "title": "A useful way to share",
-          "body": "When asking someone to reproduce a problem, send the number in plain sight alongside your example. Put it on a separate line so they can select the example without picking up its label."
+          "title": "Reporting a difference",
+          "body": "If a colleague needs to reproduce a problem, send the expected and actual numbers with the field name. They can recreate the test without trying to select a blank in a message."
         }
       ]
     },
     {
       "id": "manual-copy",
-      "title": "How to copy manually",
-      "body": "If your browser blocks the copy request, use the selected text in the result field. [MDN’s clipboard guide](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) explains why automatic copying needs a secure connection and can still be denied.",
+      "title": "If the browser blocks copying",
+      "body": "Use the blank field itself. Its contents are separate from the character name and number, so selecting everything inside the field gives you just the blank.",
       "items": [
         {
           "title": "With a keyboard",
-          "body": "Keep focus in the result field and press Ctrl+C or Command+C. If the selection disappeared, select all inside that field first. Stop if the whole page lights up."
+          "body": "Focus the blank field. Press Ctrl+A and then Ctrl+C, or Command+A and Command+C on a Mac. Paste into the checker first if you’re unsure what made it onto the clipboard."
         },
         {
-          "title": "On a touch screen",
-          "body": "Choose Copy from the selection menu. If the menu closed, press and hold inside the blank result, then choose Select All there rather than dragging handles across an invisible target."
+          "title": "On an iPhone",
+          "body": "Touch and hold inside the blank field, choose Select All if needed, then Copy. In Notes, touch and hold an empty line and tap Paste. Select and copy the line’s contents back here to check them."
         }
       ]
     },
     {
       "id": "paste-results",
-      "title": "Read your paste result",
-      "body": "Expected is the character you chose. Actual is what you pasted, including any spaces at the edges, with positions counted from 1.",
+      "title": "Read the first difference",
+      "body": "A count of one tells you how much came back. The code point tells you whether it was the right blank. For example, an ordinary space and Hangul Filler both count as one.",
       "steps": [
-        {
-          "title": "Compare the numbers",
-          "body": "Suppose you chose U+3164 but pasted U+0020, an ordinary space. The character count is 1 on each side, yet the first difference is at position 1. Check whether you typed a space out of habit instead of pasting."
-        },
-        {
-          "title": "Look for extras",
-          "body": "Now suppose the actual sequence reads U+3164 U+000A. The first character is right. The second is a line feed, so the result shows 2 instead of 1, with one extra at position 2. This can happen when you select a whole line in a note, including its ending."
-        },
-        {
-          "title": "Check for missing text",
-          "body": "If you clear the pasted value, there are no characters left to compare with the target. A count of 0 means the expected character is missing. There’s no wrong character to delete in this case."
-        },
-        {
-          "title": "Confirm the correction",
-          "body": "Replace the failed sample with a fresh paste. For this example, U+3164 alone produces an exact match. If you change the target afterward, the checker compares the existing paste with the new choice; it doesn’t change what you copied earlier."
-        }
+        "For a match, check that the selected character is the one you intended to test.",
+        "For a different first character, compare the reported number with your selection. U+0020 means an ordinary space came back.",
+        "For an extra character at position two, try copying again without selecting the end of the line. A trailing line break counts too."
       ]
     },
     {
       "id": "long-paste",
-      "title": "A longer paste",
-      "body": "Beyond 32 code points the preview folds up, but the comparison still covers the entire paste. Use the first difference to decide where to look even if you can’t see the end.",
+      "title": "When the preview stops at 32",
+      "body": "The checker still compares the entire paste. Use the total and the first difference to locate a problem even when the last few characters don’t fit in the preview.",
       "items": [
         {
           "title": "An unexpected total",
-          "body": "If you expected a single blank and got 40 code points, the result has 39 extras. Check whether you copied a surrounding sentence before trying to pick out the blank by hand."
+          "body": "If the first character matches but the count is 40, another 39 code points followed your blank. Check whether the selection included the rest of a sentence."
         },
         {
-          "title": "A familiar shape",
-          "body": "One emoji can contain several code points joined together. If an emoji came along with the blank, counting the symbols you can see may give you a smaller total than the checker does."
+          "title": "One symbol, several code points",
+          "body": "An emoji can join several characters into one visible symbol. If you copy it with a blank, the count can be higher than the number of shapes you see."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What another app accepts",
-      "body": "An exact match describes the text you tested here. The destination can still reject a blank, change it when saving or draw it differently in another font.",
+      "title": "What a match can’t tell you",
+      "body": "The result describes the text you pasted here. A destination can apply different rules when you submit a form, reopen a draft or display the same text on another device.",
       "items": [
         {
           "title": "A required field",
-          "body": "If a form asks for a visible name or description, supply one. A blank gives readers nothing to identify, even if the form counts it as text."
+          "body": "If the app asks for a visible name, use one that meets its rules. A successful clipboard check doesn’t mean the app will accept the value."
         },
         {
           "title": "A box instead of a gap",
-          "body": "Try viewing the same sample in another font. If only the appearance changes, choosing a different character may be unnecessary. Check the display your readers will actually use."
+          "body": "A font may display a missing character as a box. Copy the text back to compare the number before changing the original."
         },
         {
           "title": "Private information",
-          "body": "Never use invisible text to hide a secret. Anyone who can copy the text can inspect its contents. Read the [privacy policy](/privacy/) before testing a sensitive example."
+          "body": "The comparison runs in your browser. Test with a short, harmless excerpt so your clipboard doesn’t carry a password or a private conversation into another app."
         }
       ]
     },
     {
       "id": "related",
-      "title": "Other blank text tasks",
-      "body": "Choose the task that fits what you’re starting with.",
+      "title": "When you need more than one blank",
+      "body": "The next step depends on whether you’re making new text or checking something you already have.",
       "items": [
         {
-          "title": "A specific length",
-          "body": "Use [blank space text](/blank-space-text/) to repeat your choice 1 to 10,000 times. For a layout test, keep the number fixed while comparing different blanks."
+          "title": "A fixed length",
+          "body": "Use [blank space text](/blank-space-text/) to repeat one character 1 to 10,000 times. Keep the count fixed to compare how much space different blanks occupy."
         },
         {
-          "title": "A profile edit",
-          "body": "Use the [invisible name guide](/invisible-name/) to compare a nickname before and after saving it. Keep the old name handy in case you want to switch back."
+          "title": "A profile change",
+          "body": "Follow the [invisible name guide](/invisible-name/) to test a nickname before saving. Keep a copy of the old name so you can restore it."
         },
         {
           "title": "An existing draft",
-          "body": "[Remove zero-width spaces](/remove-invisible-characters/) from a separate copy of your text. Only U+200B is removed, so you can keep ordinary spaces, line breaks and emoji joiners intact."
+          "body": "[Remove zero-width spaces](/remove-invisible-characters/) from a separate copy. The cleaner removes only U+200B and keeps ordinary spaces, line breaks and emoji joiners."
         }
       ]
     },
     {
       "id": "return",
-      "title": "Ready to copy?",
+      "title": "Ready to try a blank?",
       "body": "[Copy your blank](#tool)"
     }
   ],

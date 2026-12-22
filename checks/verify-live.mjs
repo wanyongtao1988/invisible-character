@@ -1,7 +1,7 @@
 import {chromium,webkit} from 'playwright';
 const base=new URL(process.env.SHIPSITE_URL), engine=process.env.SHIPSITE_BROWSER;
 const browser=await ({chromium,webkit})[engine].launch();
-const controls=[],overflow=[],consoleErrors=[],failedRequests=[];
+const downloads=[],controls=[],overflow=[],consoleErrors=[],failedRequests=[];
 function check(name,ok,detail){controls.push({name,ok,detail});if(!ok)process.exitCode=1}
 try{for(const mobile of [false,true]){
 const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
@@ -28,7 +28,26 @@ await p.click('[data-shipsite-example]');await verdict.waitFor();check('example'
 }
 }else if(path==='/contact/'&&!mobile){await p.fill('[name=message]','QA: checking the reply form for a blank character report. No reply needed.');await p.fill('[name=email]','test@example.org');const response=p.waitForResponse(r=>r.url().endsWith('/api/_site/contact'));await p.click('[data-shipsite-contact] button');const r=await response;await p.getByText('Message received and stored.').waitFor();check('contact',r.status()===201,'stored '+r.status())}
 }
+for(const route of ['/blank-space-text/','/invisible-name/']){
+await p.goto(new URL(route,base).href,{waitUntil:'networkidle'});
+const n=route.includes('blank')?40:1;
+if(n===40)await p.fill('#length','40');
+await p.click('.alternatives summary');await p.selectOption('.loop select','2800');await p.click('.alternatives summary');
+const sample='\u2800'.repeat(n);
+check('selection',await p.inputValue('.selection input')===sample,route);
+await p.click('[data-tool-run]');await p.getByText(/^(Copied|Automatic copy was blocked)/).first().waitFor();
+await p.click('.alternatives button');await p.fill('[data-tool-input=paste]',sample);await p.waitForSelector('.verdict');check('match',(await p.innerText('.verdict')).includes(route.includes('blank-space')?'Exact match':'Match'),route);await width();await p.click('.pasteLabel button');
+}
+await p.goto(new URL('/remove-invisible-characters/',base).href,{waitUntil:'networkidle'});
+const raw=Array.from({length:80},(_,i)=>'Item '+i+'\tAB\u200BCD — designer 👩‍💻\u00a0team, U+200B').join('\n'), expected=raw.replaceAll('\u200B','');
+await p.fill('#original',raw);await p.waitForSelector('#cleaned');await width();
+check('clean',await p.inputValue('#original')===raw&&await p.inputValue('#cleaned')===expected&&(await p.innerText('.verdict')).includes('Removed: 80'),expected.length+' units');
+const bottom=await p.locator('a[download]').evaluate(e=>e.getBoundingClientRect().bottom+scrollY);check('result placement',mobile||bottom<=900,String(bottom));
+await p.click('[data-tool-run]');await p.waitForTimeout(400);
+check('clean copy',(await p.innerText('[data-tool-output]')).includes('Copied')||await p.locator('#cleaned').evaluate(e=>e.selectionEnd-e.selectionStart===e.value.length),'clipboard or manual selection');
+const [file]=await Promise.all([p.waitForEvent('download'),p.click('a[download]')]);const data=await (await import('node:fs/promises')).readFile(await file.path());const ok=data.equals(Buffer.from(expected))&&file.suggestedFilename()==='cleaned.txt';downloads.push({name:'cleaned.txt',type:'text/plain',ok,bytes:data.length});check('download',ok,String(data.length));
+await p.fill('#original','\u200B');check('empty output',!await p.locator('#cleaned').count(),'only zero width');await p.fill('#original','AB');check('edit',await p.inputValue('#cleaned')==='AB','unchanged');await p.click('.clearText');check('clear source',!await p.inputValue('#original')&&!await p.locator('#cleaned').count(),'reset');
 await p.close();
 }}catch(e){check('browser flow',false,e.message.slice(0,350))}finally{await browser.close()}
 if(overflow.length||consoleErrors.length||failedRequests.length)process.exitCode=1;
-console.log('VERIFY_LIVE '+JSON.stringify({controls,overflow,consoleErrors,failedRequests}));
+console.log('VERIFY_LIVE '+JSON.stringify({controls,downloads,overflow,consoleErrors,failedRequests}));

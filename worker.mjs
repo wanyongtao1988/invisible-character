@@ -280,8 +280,8 @@ async function siteAPI(req,db){
  await db.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email:email||undefined,message}),stamp.toISOString()).run();
  }else{
  const {name,path}=body;
- if(!/^[a-z][a-z0-9_]{1,39}$/.test(name||'')||['checkout_started','purchase'].includes(name)||!['/','/blank-space-text/','/contact/','/terms/','/cookies/','/privacy/','/404/','/404'].includes(path))return error(400,'invalid_event');
- const props={};if(name==='page_view'&&body.props?.entrance===true)props.entrance=true;for(const key of ['retry','probe','where','reason','moment','offer','product','variant','experiment','operation','capability','tool','duration','format']){
+ if(!/^[a-z][a-z0-9_]{1,39}$/.test(name||'')||['checkout_started','purchase'].includes(name)||!['/','/blank-space-text/','/invisible-name/','/remove-invisible-characters/','/contact/','/terms/','/cookies/','/privacy/','/404/','/404'].includes(path))return error(400,'invalid_event');
+ const props={};if(name==='page_view'&&body.props?.entrance===true)props.entrance=true;for(const key of ['site_version_id','retry','probe','where','reason','moment','offer','product','variant','experiment','operation','capability','tool','duration','format']){
  const v=body.props?.[key];if(['boolean','number'].includes(typeof v)||typeof v==='string'&&/^[\w.:-]{1,80}$/.test(v))props[key]=v;
  }
  if(req.headers.has('x-shipsite-probe'))props.probe=true;

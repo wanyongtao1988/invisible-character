@@ -14,38 +14,38 @@
     {
       "id": "tool",
       "title": "Choose the right gap",
-      "body": "The character count tells you how many copies you get. The font in your destination determines how wide they look.",
+      "body": "Set the length to the number of characters you need. The copy button shows that count, not a width in pixels. Open the character selector to change what repeats.",
       "items": [
         {
-          "title": "Hangul Filler · U+3164",
-          "body": "Start here for a blank gap between two visible labels. Try it between A and B in a draft so you can see where the gap begins and ends."
+          "title": "Hangul Filler (U+3164)",
+          "body": "Try this first for a gap between two words. In a draft, type A and B and paste between them to see how much room the fillers take up in that font."
         },
         {
-          "title": "Braille Pattern Blank · U+2800",
-          "body": "Use this for empty cells in a line of Braille patterns. A regular space can shift the next column if its width differs from the other cells."
+          "title": "Braille Pattern Blank (U+2800)",
+          "body": "Choose this to leave cells empty in a row of Braille patterns. An ordinary space may take up less room than the surrounding cells and shift the next column."
         },
         {
-          "title": "Zero Width Space · U+200B",
-          "body": "Choose this when you want a possible line break inside a long string without adding a visible gap. More copies won’t make a wider margin."
+          "title": "Zero Width Space (U+200B)",
+          "body": "This marks a possible line break without adding a visible gap. Even a long run of these characters won’t push two labels apart."
         }
       ]
     },
     {
       "id": "sample",
       "title": "Check a four-character paste",
-      "body": "Two strings of equal length can contain different characters. A Unicode code point is the number that identifies each one.",
+      "body": "A count of four alone can’t tell you whether the draft kept the same four characters. The checker compares the Unicode number at each position.",
       "steps": [
         {
           "title": "Make a short sample",
-          "body": "Copy four Hangul Fillers and paste them into an empty draft. Leave out surrounding labels and punctuation."
+          "body": "Set the length to 4 and choose Hangul Filler. Copy the blank text and paste it on a line by itself in an empty draft."
         },
         {
-          "title": "Bring the sample back",
-          "body": "Select just the pasted line, copy it from the draft and compare it here. An exact match means all four positions contain U+3164."
+          "title": "Copy the line back",
+          "body": "Select only the blanks in your draft. Paste them into the comparison field without changing the length or character. A match means all four positions contain U+3164."
         },
         {
           "title": "Read the first difference",
-          "body": "If position three shows U+0020 instead, the third filler is now an ordinary space. If the first four match but the actual count is five, look for a line feed after the last filler."
+          "body": "U+0020 at position 3 means an ordinary space took the third filler’s place. If all four match but the checker finds a fifth character, look for a line break at the end of your selection."
         }
       ]
     },

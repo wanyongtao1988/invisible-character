@@ -35,7 +35,7 @@ export function BlankCheck({u,multiple=false,pasteId='paste'}:{u:UiStrings;multi
  result(r);setProgress(undefined);track('task_complete');
  }catch{if(!token.signal.aborted){fail(true);setProgress(undefined);track('task_error',{reason:'compare'})}}
  }
- return <div data-tool={multiple?"repeat":"copy-one"} data-capability="blank-check" data-operation={multiple?"repeat":"copy-one"} data-shipsite-manual-tasks data-error={failed?"compare":notice===fallback?"clipboard":undefined} data-state={failed?"error":progress?"working":report?"success":notice===u.copying?"working":notice===u.copied?"success":notice===fallback?"error":"idle"}><ToolFrame label={u.copy} className="mint">
+ return <div data-tool={multiple?"repeat":"copy-one"} data-capability={multiple?"repeat":"copy-one"} data-operation={multiple?"repeat":"copy-one"} data-shipsite-manual-tasks data-error={failed?"compare":notice===fallback?"clipboard":undefined} data-state={failed?"error":progress?"working":report?"success":notice===u.copying?"working":notice===u.copied?"success":notice===fallback?"error":"idle"}><ToolFrame label={u.copy} className="mint">
  <div className="loop">
  {multiple&&<>
  <label htmlFor="length"><strong>Length (1–10,000)</strong></label>
@@ -58,9 +58,9 @@ export function BlankCheck({u,multiple=false,pasteId='paste'}:{u:UiStrings;multi
  {progress&&<>{u.checking} <progress max={text.length} value={progress[0]}/>{progress[1]&&` ${progress[1]} ${u.seconds}`}</>}
  {failed&&u.again}
  {report&&<div className="verdict" data-state="result">
- <h2>{report.difference?u.wrong:u.match}</h2>
+ <h2>{report.difference?u.wrong:multiple?u.exact:u.match}</h2>
  {multiple?<>
- <p>Code points · Expected: {length} · Actual: {report.count}</p>
+ <p>{u.expected}: {length} ({report.expected}), {u.actual}: {report.count}</p>
  {!!report.difference&&<p><b>{u.diff} {report.difference}</b>: expected {report.difference>length?'end of text':report.expected}, got {report.found??'end of text'}.</p>}
  </>:<><p>{u.expected}: 1 ({report.expected})</p><p>{u.actual}: {report.count} ({report.points.join(' ')})</p>
  {report.count>report.points.length&&<p>{u.preview}</p>}
