@@ -6,495 +6,332 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Invisible Character – Copy and Check Blank Text for Free",
-    "description": "Copy one invisible character for free. Paste it back to see whether you got the right Unicode code point, a regular space or an extra line break.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Copy a character",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "22d9bc58887ef6465bb4cbae31953482a81d98a19296aab877d4505fc5da4306",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:03316cabbde1e4bd26b0db7c99f9fbd25090cdf05bc2a62b1ade6f083fa68cbd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/blank-space-text/",
-    "contentKey": "blank-space-text",
-    "title": "Blank Space Text by Length | Invisible Character",
-    "description": "Copy blank space text from 1 to 10,000 characters long and compare the pasted length with the original.",
-    "index": true,
-    "canonical": "/blank-space-text/",
-    "navLabel": "Blank space text",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/blank-space-text/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2355a10878abea698ce8bf19946754ac6a9526c5403a670cee965ffac75bfefc",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9737e0360ad0df210be1b49d4c23df58c01fd8fa7ad1a534197f8e0ef64a9542",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/remove-invisible-characters/",
-    "contentKey": "remove-invisible-characters",
-    "title": "Remove Zero-Width Spaces | Invisible Character",
-    "description": "Remove zero-width spaces from a separate copy of pasted text. Check the first removal and save a UTF-8 TXT file.",
-    "index": true,
-    "canonical": "/remove-invisible-characters/",
-    "navLabel": "Remove zero-width spaces",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/remove-invisible-characters/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "46b89ba429eaa5b95e5403ff0bae07b78d4d82d491b29d894dd97e5688bdd525",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a54ef87beadf8a681b049542b2b1341fc629b419ee92b9ec07bacb7ad0645b71",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/invisible-name/",
-    "contentKey": "invisible-name",
-    "title": "Invisible Name: Check Before Saving | Invisible Character",
-    "description": "Try an invisible name in a draft. Copy one blank character and check what comes back before changing your profile.",
-    "index": true,
-    "canonical": "/invisible-name/",
-    "navLabel": "Invisible name",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f350fb1ec83b2c846af7d388f5fd88daaf414924ee2e4039485796941cbffa91",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Invisible Character Privacy Policy",
-    "description": "See how Invisible Character processes pasted text, what stays on your device and how to contact the owner about your data.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ce93665f8ba433fd5c5096554ed2b76886204b384e9e8c805458da4c4f771ab0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact | Invisible Character",
-    "description": "Report a copy issue, suggest a change or ask about a previous message.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "57b2d8e7d7f7f715f500f5978fae3befe9d196317f2b0c3ad47c884362e158c2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3385eea4424f857e2c8b6704be6943954c177206d03800dc55b281744e4e665c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | Invisible Character",
-    "description": "Terms for copying, checking and cleaning text with Invisible Character.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e88edde5e7585172ac1a98dc794cb3cbae94c30a51c2e3261421209f2fe09616",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | Invisible Character",
-    "description": "How local text checks differ from browser cookies and how to manage stored site data.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d143b5261c182c724b3e8fa253cd1141f7ae59ca3d25c708e897f33213bf6554",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Invisible Character – Copy and Check Blank Text for Free",
+      "description": "Copy one invisible character for free. Paste it back to see whether you got the right Unicode code point, a regular space or an extra line break.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Copy a character",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "22d9bc58887ef6465bb4cbae31953482a81d98a19296aab877d4505fc5da4306",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:03316cabbde1e4bd26b0db7c99f9fbd25090cdf05bc2a62b1ade6f083fa68cbd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/blank-space-text/",
+      "contentKey": "blank-space-text",
+      "title": "Blank Space Text by Length | Invisible Character",
+      "description": "Copy blank space text from 1 to 10,000 characters long and compare the pasted length with the original.",
+      "index": true,
+      "canonical": "/blank-space-text/",
+      "navLabel": "Blank space text",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/blank-space-text/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2355a10878abea698ce8bf19946754ac6a9526c5403a670cee965ffac75bfefc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9737e0360ad0df210be1b49d4c23df58c01fd8fa7ad1a534197f8e0ef64a9542",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/remove-invisible-characters/",
+      "contentKey": "remove-invisible-characters",
+      "title": "Remove Zero-Width Spaces | Invisible Character",
+      "description": "Remove zero-width spaces from a separate copy of pasted text. Check the first removal and save a UTF-8 TXT file.",
+      "index": true,
+      "canonical": "/remove-invisible-characters/",
+      "navLabel": "Remove zero-width spaces",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-invisible-characters/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "46b89ba429eaa5b95e5403ff0bae07b78d4d82d491b29d894dd97e5688bdd525",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a54ef87beadf8a681b049542b2b1341fc629b419ee92b9ec07bacb7ad0645b71",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/invisible-name/",
+      "contentKey": "invisible-name",
+      "title": "Invisible Name: Check Before Saving | Invisible Character",
+      "description": "Try an invisible name in a draft. Copy one blank character and check what comes back before changing your profile.",
+      "index": true,
+      "canonical": "/invisible-name/",
+      "navLabel": "Invisible name",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f350fb1ec83b2c846af7d388f5fd88daaf414924ee2e4039485796941cbffa91",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Invisible Character Privacy Policy",
+      "description": "See how Invisible Character processes pasted text, what stays on your device and how to contact the owner about your data.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ce93665f8ba433fd5c5096554ed2b76886204b384e9e8c805458da4c4f771ab0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact | Invisible Character",
+      "description": "Report a copy issue, suggest a change or ask about a previous message.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "57b2d8e7d7f7f715f500f5978fae3befe9d196317f2b0c3ad47c884362e158c2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3385eea4424f857e2c8b6704be6943954c177206d03800dc55b281744e4e665c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | Invisible Character",
+      "description": "Terms for copying, checking and cleaning text with Invisible Character.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e88edde5e7585172ac1a98dc794cb3cbae94c30a51c2e3261421209f2fe09616",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Invisible Character",
+      "description": "How local text checks differ from browser cookies and how to manage stored site data.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d143b5261c182c724b3e8fa253cd1141f7ae59ca3d25c708e897f33213bf6554",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
   "nav": [
-  {
-    "label": "Copy a character",
-    "href": "/"
-  },
-  {
-    "label": "Blank space text",
-    "href": "/blank-space-text/"
-  },
-  {
-    "label": "Contact",
-    "href": "/contact/"
-  },
-  {
-    "label": "Invisible name",
-    "href": "/invisible-name/"
-  },
-  {
-    "label": "Remove zero-width spaces",
-    "href": "/remove-invisible-characters/"
-  }
-],
+    {
+      "label": "Copy a character",
+      "href": "/"
+    },
+    {
+      "label": "Blank space text",
+      "href": "/blank-space-text/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    },
+    {
+      "label": "Invisible name",
+      "href": "/invisible-name/"
+    },
+    {
+      "label": "Remove zero-width spaces",
+      "href": "/remove-invisible-characters/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Blank space text",
-        "href": "/blank-space-text/"
-      },
-      {
-        "label": "Remove zero-width spaces",
-        "href": "/remove-invisible-characters/"
-      },
-      {
-        "label": "Invisible name",
-        "href": "/invisible-name/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Blank space text",
+          "href": "/blank-space-text/"
+        },
+        {
+          "label": "Remove zero-width spaces",
+          "href": "/remove-invisible-characters/"
+        },
+        {
+          "label": "Invisible name",
+          "href": "/invisible-name/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#ffda62",
-  "surface": "#ffffff",
-  "text": "#311722",
-  "accent": "#871039",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.25,
-  "headingWeight": 800,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#ffda62",
     "surface": "#ffffff",
     "text": "#311722",
     "accent": "#871039",
-    "secondary": "#ffedb5",
-    "gradient": {
-      "angle": 180,
-      "from": "#f1c25d",
-      "to": "#db9d56"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.25,
+    "headingWeight": 800,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ffda62",
+      "surface": "#ffffff",
+      "text": "#311722",
+      "accent": "#871039",
+      "secondary": "#ffedb5",
+      "gradient": {
+        "angle": 180,
+        "from": "#f1c25d",
+        "to": "#db9d56"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Public Sans', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Public Sans', sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.1
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Which blank did you paste?",
-    "lede": "Copy a blank character and compare the code points that come back."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero"
-      },
-      {
-        "type": "tool",
-        "variant": "括号夹住高亮选区",
-        "capability": "one"
-      },
-      {
-        "type": "prose"
-      },
-      {
-        "type": "actions",
-        "source": "return"
-      },
-      {
-        "type": "footer"
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/blank-space-text/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "capability": "repeat"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions",
-          "source": "return"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Which blank did you paste?",
+      "lede": "Copy a blank character and compare the code points that come back."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/remove-invisible-characters/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "capability": "remove"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions",
-          "source": "return"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "真实联系表单"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -521,239 +358,426 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/blank-space-text/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "repeat"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions",
+            "source": "return"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-invisible-characters/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "remove"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions",
+            "source": "return"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实联系表单"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "括号夹住高亮选区",
+            "capability": "one"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions",
+            "source": "return"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "one",
-    "title": "Copy character",
-    "jtbd": "Copy one selected character (default U+3164, U+2800 or U+200B) with manual fallback and compare an optional paste locally, showing expected and actual code points, counts, extras, first difference and exact match status.",
-    "inputs": [
-      {
-        "id": "choice",
-        "kind": "select",
-        "label": "Change character",
-        "required": true,
-        "options": [
-          {
-            "value": "3164",
-            "label": "Hangul Filler"
-          },
-          {
-            "value": "2800",
-            "label": "Braille Pattern Blank"
-          },
-          {
-            "value": "200B",
-            "label": "Zero Width Space"
-          }
-        ]
-      },
-      {
-        "id": "paste",
-        "kind": "text",
-        "label": "Paste to check",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Paste results",
-      "description": "Expected and actual code points, counts and first difference"
-    },
-    "acceptance": [
-      {
-        "id": "space",
-        "given": {
-          "choice": "3164",
-          "paste": "ㅤ "
+    {
+      "id": "one",
+      "title": "Copy character",
+      "jtbd": "Copy one selected character (default U+3164, U+2800 or U+200B) with manual fallback and compare an optional paste locally, showing expected and actual code points, counts, extras, first difference and exact match status.",
+      "inputs": [
+        {
+          "id": "choice",
+          "kind": "select",
+          "label": "Change character",
+          "required": true,
+          "options": [
+            {
+              "value": "3164",
+              "label": "Hangul Filler"
+            },
+            {
+              "value": "2800",
+              "label": "Braille Pattern Blank"
+            },
+            {
+              "value": "200B",
+              "label": "Zero Width Space"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "U+0020"
+        {
+          "id": "paste",
+          "kind": "text",
+          "label": "Paste to check",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Paste results",
+        "description": "Expected and actual code points, counts and first difference"
+      },
+      "acceptance": [
+        {
+          "id": "space",
+          "given": {
+            "choice": "3164",
+            "paste": "ㅤ "
           },
-          {
-            "kind": "contains",
-            "value": "U+3164"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "U+0020"
+            },
+            {
+              "kind": "contains",
+              "value": "U+3164"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Text stays in this tab."
+    },
+    {
+      "id": "repeat",
+      "title": "Blank space text",
+      "jtbd": "Repeat U+3164, U+2800 or U+200B 1 to 10,000 times, copy the exact string with manual fallback and compare pasted code points locally for counts, first difference and exact match.",
+      "inputs": [
+        {
+          "id": "choice",
+          "kind": "select",
+          "label": "Change character",
+          "required": true,
+          "options": [
+            {
+              "value": "3164",
+              "label": "Hangul Filler"
+            },
+            {
+              "value": "2800",
+              "label": "Braille Pattern Blank"
+            },
+            {
+              "value": "200B",
+              "label": "Zero Width Space"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "kind": "number",
+          "label": "Count",
+          "required": true
+        },
+        {
+          "id": "paste",
+          "kind": "text",
+          "label": "Paste to check",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Comparison",
+        "description": "Full sequence comparison"
+      },
+      "acceptance": [
+        {
+          "id": "pair",
+          "given": {
+            "choice": "2800",
+            "count": "2",
+            "paste": "⠀⠀"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Exact match"
+            },
+            {
+              "kind": "contains",
+              "value": "U+2800"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Compared locally."
+    },
+    {
+      "id": "remove",
+      "title": "Remove U+200B",
+      "jtbd": "Keep pasted text intact, remove only U+200B from a separate local copy, report removal count and first position, preserve spaces, line breaks and emoji joiners, and offer clipboard copy with manual fallback and UTF-8 TXT download.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Original text",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Cleaned copy",
+        "description": "Separate plain text with removal count and first position"
+      },
+      "acceptance": [
+        {
+          "id": "join",
+          "given": {
+            "source": "Mo​on light\n👩‍💻"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Moon light"
+            },
+            {
+              "kind": "contains",
+              "value": "👩‍💻"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Nothing uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Copy one selected character (default U+3164, U+2800 or U+200B) with manual fallback and compare an optional paste locally, showing expected and actual code points, counts, extras, first difference and exact match status.",
+      "Repeat U+3164, U+2800 or U+200B 1 to 10,000 times, copy the exact string with manual fallback and compare pasted code points locally for counts, first difference and exact match.",
+      "Keep pasted text intact, remove only U+200B from a separate local copy, report removal count and first position, preserve spaces, line breaks and emoji joiners, and offer clipboard copy with manual fallback and UTF-8 TXT download."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Text stays in this tab."
+    "requiresAuth": false,
+    "requiresBilling": false
   },
-  {
-    "id": "repeat",
-    "title": "Blank space text",
-    "jtbd": "Repeat U+3164, U+2800 or U+200B 1 to 10,000 times, copy the exact string with manual fallback and compare pasted code points locally for counts, first difference and exact match.",
-    "inputs": [
-      {
-        "id": "choice",
-        "kind": "select",
-        "label": "Change character",
-        "required": true,
-        "options": [
-          {
-            "value": "3164",
-            "label": "Hangul Filler"
-          },
-          {
-            "value": "2800",
-            "label": "Braille Pattern Blank"
-          },
-          {
-            "value": "200B",
-            "label": "Zero Width Space"
-          }
-        ]
-      },
-      {
-        "id": "count",
-        "kind": "number",
-        "label": "Count",
-        "required": true
-      },
-      {
-        "id": "paste",
-        "kind": "text",
-        "label": "Paste to check",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Comparison",
-      "description": "Full sequence comparison"
-    },
-    "acceptance": [
-      {
-        "id": "pair",
-        "given": {
-          "choice": "2800",
-          "count": "2",
-          "paste": "⠀⠀"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Exact match"
-          },
-          {
-            "kind": "contains",
-            "value": "U+2800"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Compared locally."
-  },
-  {
-    "id": "remove",
-    "title": "Remove U+200B",
-    "jtbd": "Keep pasted text intact, remove only U+200B from a separate local copy, report removal count and first position, preserve spaces, line breaks and emoji joiners, and offer clipboard copy with manual fallback and UTF-8 TXT download.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "Original text",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Cleaned copy",
-      "description": "Separate plain text with removal count and first position"
-    },
-    "acceptance": [
-      {
-        "id": "join",
-        "given": {
-          "source": "Mo​on light\n👩‍💻"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Moon light"
-          },
-          {
-            "kind": "contains",
-            "value": "👩‍💻"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Nothing uploaded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Copy one selected character (default U+3164, U+2800 or U+200B) with manual fallback and compare an optional paste locally, showing expected and actual code points, counts, extras, first difference and exact match status.","Repeat U+3164, U+2800 or U+200B 1 to 10,000 times, copy the exact string with manual fallback and compare pasted code points locally for counts, first difference and exact match.","Keep pasted text intact, remove only U+200B from a separate local copy, report removal count and first position, preserve spaces, line breaks and emoji joiners, and offer clipboard copy with manual fallback and UTF-8 TXT download."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "68ac391a22a9296a556d6bb5b86d10c1cce0e8661c7da0f943c1a3fc6a79d5d1",
   "assetPlan": [],
   "recipeCss": ":root{--background:#ffda62;--text:#311722;--accent:#871039;--on-accent:#ffffff;--surface:#ffffff;--surface-alt:#ffedb5;--line:#775661;--radius:16px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}.ss-tool{background:white;border:none;border-radius:var(--radius)}.ss-primary{background:var(--accent);color:white;border-radius:10px;transition:background-color 120ms}.ss-secondary,input,textarea,select{background:white;border:2px solid var(--line);border-radius:8px;color:var(--text);font:inherit}select{appearance:none}a,summary{color:#68102d;text-decoration:underline;text-underline-offset:.2em}:is(input,textarea,select,.ss-secondary):hover{border-color:#310018;background:#ffedb5}.ss-primary:hover{background:#6c082b}.ss-primary:active{background:#4a001a}.ss-secondary:active{background:#ffda62}:focus-visible{outline:3px solid #41162a;outline-offset:3px}body :is(button,input,select,textarea):is(:disabled,[aria-disabled=true]){background:#e6c2cd;color:#491127}mark{background:#ffda62;color:#311722}h1,h2{letter-spacing:-.045em;font-weight:800}[role=status]{font-variant-numeric:tabular-nums}@keyframes reveal{from{opacity:0;transform:translateY(4px)}}[data-state=success] output{animation:reveal 160ms ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "one",
-    "repeat",
-    "remove"
+    "executableCapabilityIds": [
+      "one",
+      "repeat",
+      "remove"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Copy a character",
-        "href": "/"
-      },
-      {
-        "label": "Blank space text",
-        "href": "/blank-space-text/"
-      },
-      {
-        "label": "Remove zero-width spaces",
-        "href": "/remove-invisible-characters/"
-      },
-      {
-        "label": "Invisible name",
-        "href": "/invisible-name/"
-      }
-    ]
-  },
-  {
-    "title": "Support and policies",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Copy a character",
+          "href": "/"
+        },
+        {
+          "label": "Blank space text",
+          "href": "/blank-space-text/"
+        },
+        {
+          "label": "Remove zero-width spaces",
+          "href": "/remove-invisible-characters/"
+        },
+        {
+          "label": "Invisible name",
+          "href": "/invisible-name/"
+        }
+      ]
+    },
+    {
+      "title": "Support and policies",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Invisible Character is an independent site run by its owner.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-4FPD5593TT",
+    "clarity": "zvj8zj0r2u",
+    "gtm": "GTM-WVTKFL3L",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "invisiblecharacterkit.com"
+    }
   }
-],
-  "footerNote": "Invisible Character is an independent site run by its owner."
 }
