@@ -24,7 +24,7 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  {home&&s.id==='manual-copy'&&s.items?<Comparison variant="steps" head={['Method','Selection']} rows={s.items.map(x=>[x.title,x.body])}/>:s.items&&<Points items={s.items.map(x=>({title:x.title,text:x.body}))}/>}
  {s.steps&&<Points ordered items={s.steps.map(x=>({title:x.title,text:x.body}))}/>}
  </Section>);
- return <><SiteHeader config={config} route={route}/><main id="main" className={home?"display-title":undefined}>
+ return <><SiteHeader config={config} route={route}/><main id="main" className={home?"display-title":route.path==='/remove-invisible-characters/'?'[&_.ss-hero-intro>p]:max-w-prose [&_.ss-head>p]:max-w-prose':undefined}>
  <HeroTool id={route.routeArchetype==='article_guide'?'guide':'tool'} title={content.h1} intro={content.heroText}>{route.routeArchetype==='article_guide'?
  <a className="ss-primary" href={content.ctas[0].href}>{content.ctas[0].label}</a>:
  route.path==="/remove-invisible-characters/"?<Cleaner u={u}/>:<BlankCheck u={u} multiple={multiple} pasteId={nickname?'paste-to-check':undefined}/>}</HeroTool>

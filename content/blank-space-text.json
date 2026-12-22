@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "Check a gap between two words",
-      "body": "Start with 10 Hangul Fillers or enter a whole number from 1 to 10,000. Copy blank text shows the length you’ll get. If the browser blocks copying, use the system Copy command on the selected text.",
+      "body": "Start with 10 [Hangul Fillers](https://www.unicode.org/charts/PDF/U3130.pdf) or enter a whole number from 1 to 10,000. Copy blank text shows the length you’ll get. If the browser blocks copying, use the system Copy command on the selected text.",
       "steps": [
         {
           "title": "Make the middle",
@@ -41,7 +41,7 @@
         },
         {
           "title": "Ten returned",
-          "body": "Ten U+3164 characters match. If the fifth is an ordinary space instead, the length still looks right but position 5 shows U+0020."
+          "body": "Ten U+3164 characters match. If the fifth is an [ordinary space](https://www.unicode.org/charts/PDF/U0000.pdf) instead, the length still looks right but position 5 shows U+0020."
         },
         {
           "title": "Eleven returned",
