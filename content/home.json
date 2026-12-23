@@ -132,22 +132,7 @@
     },
     {
       "id": "limits",
-      "title": "Will the app keep the blank?",
-      "body": "A match here describes what you pasted here. Another app can change text when you save it. Before changing a public profile, review the [invisible name checklist](/invisible-name/). On iPhone, [check invisible text with Notes](/invisible-text-iphone/).",
-      "steps": [
-        {
-          "title": "Test a draft",
-          "body": "If a square appears instead of a gap, copy it back. An unchanged code point suggests the font may be missing a glyph rather than the app replacing your character."
-        },
-        {
-          "title": "Reopen the saved text",
-          "body": "Where you can safely save a test, reopen it and compare the same selection again. Some fields trim blanks at the beginning or end but leave them between letters."
-        },
-        {
-          "title": "Follow the field rules",
-          "body": "If a service requires a visible name or rejects a blank entry, use readable text. Trying a longer string of blanks won’t tell you which names the service permits."
-        }
-      ]
+      "body": "A match here only describes what you pasted here. To test a blank message without sending it, type one ordinary space in an empty chat draft. Note whether Send is enabled. Clear the draft and repeat in the same chat with one Hangul Filler (U+3164). Don’t press Send. For each test, copy the draft back into Paste to check only if the app confirms the copy. Otherwise the clipboard may still hold old text, so the result is unknown. An enabled button doesn’t guarantee delivery or how the message will look to others. Before changing a public profile, review the [invisible name checklist](/invisible-name/). On iPhone, [check invisible text with Notes](/invisible-text-iphone/)."
     },
     {
       "id": "return",

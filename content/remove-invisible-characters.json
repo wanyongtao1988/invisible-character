@@ -2,7 +2,7 @@
   "title": "Remove Zero-Width Spaces | Invisible Character",
   "description": "Remove zero-width spaces from a separate copy of pasted text. Check the first removal and save a UTF-8 TXT file.",
   "h1": "Remove Zero-Width Spaces",
-  "heroText": "Remove zero-width spaces (U+200B) for free in your browser. Your pasted original stays intact while you review a separate copy.",
+  "heroText": "Paste text to remove only zero-width spaces (U+200B) from a separate copy.",
   "ctas": [
     {
       "label": "Remove zero-width spaces",
@@ -13,20 +13,20 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Read the removal count",
-      "body": "If a word looks right but a search skips it, a zero-width space may be splitting the letters. Paste the passage and the cleaner checks it immediately. It removes only U+200B, without changing the text in the original field.",
+      "title": "Try a hidden break",
+      "body": "Copy the line below into Original text. It looks like the cleaned version, but a hidden space splits the letters.",
       "steps": [
         {
-          "title": "Start with a short excerpt",
-          "body": "Include the words on either side of the suspected break. That gives you a way to find the same spot in the cleaned text."
+          "title": "Sample text",
+          "body": "ab​cd 👩‍💻"
         },
         {
-          "title": "Locate the first removal",
-          "body": "The position counts from one in the original text. The removal count covers the whole passage, even when several spaces occur together."
+          "title": "Check the first removal",
+          "body": "The cleaner removes one zero-width space at position 3, between b and c. Positions count Unicode code points from 1, not visible symbols."
         },
         {
-          "title": "Check the remaining count",
-          "body": "The tool counts Unicode code points, not visible symbols. A single emoji can account for several positions."
+          "title": "Paste the cleaned copy back",
+          "body": "You should see zero removals. The ordinary space and the joiner inside 👩‍💻 are still there."
         }
       ]
     },
