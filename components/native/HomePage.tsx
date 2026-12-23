@@ -20,7 +20,7 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  const sections=content.sections.map((s,i)=>s.id==='return'?<Fragment key={s.id}>
  {content.faq?.length?<Section title="FAQ" id="faq"><Faq items={content.faq}/></Section>:null}
  <Closing id={s.id} title={s.title} action={<a href="#tool" className="ss-primary">{s.body.split(']')[0].slice(1)}</a>}/></Fragment>:
- <Section key={s.id} id={s.id==='tool'?'instructions':s.id} title={s.title} lead={s.body} band={i%2===1 || (home && Boolean(s.steps))}>
+ <Section key={s.id} id={s.id==='tool'?'instructions':s.id} title={s.title} lead={s.id==='export' && route.path==='/remove-invisible-characters/' ? <span className="block md:px-3xl">{inline(s.body)}</span> : s.body} band={i%2===1 || (home && Boolean(s.steps))}>
  {s.table&&<figure><Comparison head={[...s.table.columns]} rows={s.table.rows.map(r=>[...r.cells])}/><figcaption>{s.table.caption} <time>{s.table.lastCheckedAt}</time></figcaption></figure>}
  {home&&s.id==='manual-copy'&&s.items?<Comparison variant="steps" head={['Method','Selection']} rows={s.items.map(x=>[x.title,x.body])}/>:s.items&&<Points items={s.items.map(x=>({title:x.title,text:x.body}))}/>}
  {s.steps&&<Points ordered={!home} items={s.steps.map((x,index)=>({title:home?`${index+1}. ${x.title}`:x.title,text:x.body}))}/>}
