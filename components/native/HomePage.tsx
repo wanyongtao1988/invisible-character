@@ -15,17 +15,18 @@ export default function HomePage({config,route,content}:NativeRouteProps){
  const u=uiStringsFor(config.language);
  const multiple=route.path==='/blank-space-text/';
  const nickname=route.path==='/invisible-name/';
+ const guide=route.routeArchetype==='article_guide'&&!nickname;
  const home=route.path==='/';
  const sections=content.sections.map((s,i)=>s.id==='return'?<Fragment key={s.id}>
  {content.faq?.length?<Section title="FAQ" id="faq"><Faq items={content.faq}/></Section>:null}
  <Closing id={s.id} title={s.title} action={<a href="#tool" className="ss-primary">{s.body.split(']')[0].slice(1)}</a>}/></Fragment>:
- <Section key={s.id} id={s.id==='tool'?'instructions':s.id} title={s.title} lead={s.body} band={i%2===1}>
+ <Section key={s.id} id={s.id==='tool'?'instructions':s.id} title={s.title} lead={s.body} band={i%2===1 || (home && Boolean(s.steps))}>
  {s.table&&<figure><Comparison head={[...s.table.columns]} rows={s.table.rows.map(r=>[...r.cells])}/><figcaption>{s.table.caption} <time>{s.table.lastCheckedAt}</time></figcaption></figure>}
  {home&&s.id==='manual-copy'&&s.items?<Comparison variant="steps" head={['Method','Selection']} rows={s.items.map(x=>[x.title,x.body])}/>:s.items&&<Points items={s.items.map(x=>({title:x.title,text:x.body}))}/>}
- {s.steps&&<Points ordered items={s.steps.map(x=>({title:x.title,text:x.body}))}/>}
+ {s.steps&&<Points ordered={!home} items={s.steps.map((x,index)=>({title:home?`${index+1}. ${x.title}`:x.title,text:x.body}))}/>}
  </Section>);
  return <><SiteHeader config={config} route={route}/><main id="main" className={home?"display-title":route.path==='/remove-invisible-characters/'?'[&_.ss-hero-intro>p]:max-w-prose [&_.ss-head>p]:max-w-prose':undefined}>
- <HeroTool id={route.routeArchetype==='article_guide'?'guide':'tool'} title={content.h1} intro={content.heroText}>{route.routeArchetype==='article_guide'?
+ <HeroTool id={guide?'guide':'tool'} title={content.h1} intro={content.heroText}>{guide?
  <a className="ss-primary" href={content.ctas[0].href}>{content.ctas[0].label}</a>:
  route.path==="/remove-invisible-characters/"?<Cleaner u={u}/>:<BlankCheck u={u} multiple={multiple} pasteId={nickname?'paste-to-check':undefined}/>}</HeroTool>
  {sections}
